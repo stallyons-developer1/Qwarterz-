@@ -20,8 +20,8 @@
         [
             'name' => 'Group',
             'text' => '3 to 21 players on one board. Everyone is ranked from 1st to last.',
-            'href' => null,
-            'badges' => array_values(array_filter([$paid ? ['Subscription', 'is-paid'] : ['Free', ''], ['Coming soon', 'is-soon']])),
+            'href' => route('group'),
+            'badges' => [$paid ? ['Ranked plan', 'is-paid'] : ['Free', '']],
         ],
     ];
     if ($paid) {

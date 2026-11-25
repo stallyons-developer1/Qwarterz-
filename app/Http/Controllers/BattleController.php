@@ -12,6 +12,7 @@ use App\Models\Battle;
 use App\Models\BattlePlayer;
 use App\Models\Message;
 use App\Models\User;
+use App\Support\Edition;
 use App\Support\Profanity;
 use App\Support\Realtime;
 use Illuminate\Http\JsonResponse;
@@ -80,13 +81,14 @@ class BattleController extends Controller
     /** The battle page: waiting room, countdown, board, scoreboard, chat and results. */
     public function show(Request $request, Battle $battle): View
     {
-        $player = $this->playerOrAbort($request, $battle);
+        $player = $this->viewerOrAbort($request, $battle);
         $this->battles->settle($battle);
         $battle->refresh();
 
         return view('game.battle', [
             'battle' => $battle,
             'me' => $player,
+            'isMember' => in_array($player?->status, [BattlePlayer::INVITED, BattlePlayer::JOINED, BattlePlayer::DONE], true),
             'snapshot' => $this->battles->snapshot($battle),
             'chat' => $battle->messages()->with('sender')->latest('id')->limit(50)->get()->reverse()->values()
                 ->map(fn (Message $m) => $m->toPayload()),
@@ -97,7 +99,7 @@ class BattleController extends Controller
     /** Current state (used when realtime is not available, and after reconnecting). */
     public function state(Request $request, Battle $battle): JsonResponse
     {
-        $this->playerOrAbort($request, $battle);
+        $this->viewerOrAbort($request, $battle);
         $this->battles->settle($battle);
 
         return response()->json($this->battles->snapshot($battle->refresh()));
@@ -152,6 +154,71 @@ class BattleController extends Controller
         Realtime::send(new MessagePosted($message));
 
         return response()->json($message->toPayload(), 201);
+    }
+
+    // ------------------------------------------------------------------
+    // Group rooms
+    // ------------------------------------------------------------------
+
+    public function createGroup(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'level' => ['required', Rule::enum(Level::class)],
+            'max_players' => ['required', 'integer', 'between:'.config('qwarterz.battles.group_min_players').','.config('qwarterz.battles.group_max_players')],
+        ]);
+
+        $battle = $this->battles->createGroup($request->user(), Level::from($data['level']), $data['max_players']);
+
+        return response()->json(['url' => route('battles.show', $battle, false)], 201);
+    }
+
+    public function join(Request $request, Battle $battle): JsonResponse
+    {
+        abort_unless($request->user()->canUse('group'), 403, 'This needs the Ranked plan.');
+
+        return $this->attempt(function () use ($request, $battle) {
+            $this->battles->join($battle, $request->user());
+
+            return response()->json(['url' => route('battles.show', $battle, false)]);
+        });
+    }
+
+    public function leave(Request $request, Battle $battle): JsonResponse
+    {
+        return $this->attempt(function () use ($request, $battle) {
+            $this->battles->leave($battle, $request->user());
+
+            return response()->json(['url' => route('group', [], false)]);
+        });
+    }
+
+    public function start(Request $request, Battle $battle): JsonResponse
+    {
+        return $this->attempt(function () use ($request, $battle) {
+            $this->battles->start($battle, $request->user());
+
+            return response()->json(['ok' => true]);
+        });
+    }
+
+    /**
+     * Players of the battle; for a Group still waiting for players, anyone on the same site who can
+     * play Group may look at the room (and join it).
+     */
+    protected function viewerOrAbort(Request $request, Battle $battle): ?BattlePlayer
+    {
+        $player = $battle->players()->where('user_id', $request->user()->id)->first();
+        if ($player && $player->status !== BattlePlayer::DECLINED) {
+            return $player;
+        }
+
+        $openRoom = $battle->mode === Battle::GROUP
+            && $battle->status === Battle::WAITING
+            && $battle->edition === Edition::current()->value
+            && $request->user()->canUse('group');
+        abort_unless($openRoom, 404);
+
+        return $player;
     }
 
     protected function playerOrAbort(Request $request, Battle $battle): BattlePlayer

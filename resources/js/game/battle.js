@@ -44,13 +44,75 @@ function BattlePage(root) {
         renderScoreboard();
         window.dispatchEvent(new CustomEvent('qz:battle', { detail: battle }));
 
-        if (battle.status === 'active' && battle.seed && !controller) setupBoard();
+        if (battle.status === 'active' && battle.seed && !controller) {
+            note(null); // clear the waiting-room text
+            setupBoard();
+        }
         if (battle.status === 'finished') finish();
         if (battle.status === 'cancelled') {
             note('This game was cancelled.');
             controller?.stop();
         }
         if (battle.status === 'pending') note('Waiting for your opponent to accept…');
+        renderRoomControls();
+    }
+
+    // ------------------------------------------------------------------
+    // Group waiting room: join / leave / start / copy link
+    // ------------------------------------------------------------------
+
+    function renderRoomControls() {
+        const box = $('[data-qz-host-controls]');
+        const waiting = battle.status === 'waiting';
+        box.classList.toggle('hidden', !waiting);
+        if (!waiting) return;
+
+        const joined = battle.players.filter((p) => p.status === 'joined');
+        const iAmIn = joined.some((p) => p.id === me);
+        const iAmHost = battle.hostId === me;
+        const enough = joined.length >= battle.minPlayers;
+        note(
+            enough
+                ? `${joined.length} of ${battle.maxPlayers} players are here.${iAmHost ? ' Start when everyone is ready.' : ' Waiting for the host to start.'}`
+                : `Waiting for players… ${joined.length} of at least ${battle.minPlayers}.`,
+        );
+
+        box.innerHTML = '';
+        const button = (label, primary, onClick, disabled = false) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = primary ? 'qz-btn w-full' : 'qz-btn-ghost w-full';
+            b.textContent = label;
+            b.disabled = disabled;
+            b.addEventListener('click', onClick);
+            box.append(b);
+            return b;
+        };
+        const act = (url, then) => async () => {
+            audio.sfx('mode');
+            try {
+                const data = await postJson(url);
+                then(data);
+            } catch (error) {
+                toast(error.message);
+            }
+        };
+
+        box.className = 'mt-3 flex flex-col gap-2';
+        if (!iAmIn) {
+            button('Join this group', true, act(config.urls.join, () => window.location.reload()), joined.length >= battle.maxPlayers);
+        } else {
+            if (iAmHost) button(enough ? 'Start the game' : `Need ${battle.minPlayers - joined.length} more`, true, act(config.urls.start, (d) => d && poll()), !enough);
+            button('Copy room link', false, async () => {
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    toast('Room link copied. Send it to your friends!');
+                } catch {
+                    toast(window.location.href, { ms: 10000 });
+                }
+            });
+            button('Leave', false, act(config.urls.leave, (d) => (window.location.href = d.url)));
+        }
     }
 
     async function poll() {
@@ -72,10 +134,11 @@ function BattlePage(root) {
         if (window.QZ.echo) join(window.QZ.echo);
         else window.addEventListener('qz:echo-ready', (e) => join(e.detail), { once: true });
 
-        // Safety net: poll often without realtime, rarely with it.
+        // Safety net: poll often without realtime or while waiting for the result, rarely otherwise.
         setInterval(() => {
-            if (!live || Math.random() < 0.15) poll();
-        }, 3000);
+            const waitingForResult = submitted && battle.status === 'active';
+            if (!live || waitingForResult || Math.random() < 0.15) poll();
+        }, 2500);
     }
 
     // ------------------------------------------------------------------
@@ -83,6 +146,7 @@ function BattlePage(root) {
     // ------------------------------------------------------------------
 
     function setupBoard() {
+        $('[data-qz-board-placeholder]')?.remove();
         controller = new PlayController(root, { level: config.level, seed: battle.seed, loggedIn: false }, {
             onMove: (game, result) => {
                 rows += result.matched.length;
@@ -114,6 +178,7 @@ function BattlePage(root) {
             setTimeout(() => (countdown.hidden = true), 700);
             controller.start({ offsetMs: Date.now() - startLocal });
             $('[data-qz-swap]').disabled = false;
+            $('[data-qz-giveup]').disabled = false;
             audio.sfx('begin');
         };
         tick();

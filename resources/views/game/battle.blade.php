@@ -9,6 +9,7 @@
         'me' => auth()->id(),
         'level' => $battle->level->value,
         'canChat' => $canChat,
+        'isMember' => $isMember,
         'chat' => $chat,
         'lobbyUrl' => $lobbyUrl,
         'urls' => [
@@ -16,6 +17,9 @@
             'progress' => route('battles.progress', $battle),
             'result' => route('battles.result', $battle),
             'chat' => route('battles.chat', $battle),
+            'join' => route('battles.join', $battle),
+            'leave' => route('battles.leave', $battle),
+            'start' => route('battles.start', $battle),
         ],
     ];
 @endphp
@@ -54,7 +58,7 @@
                     <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
                     Swap
                 </button>
-                <button type="button" class="qz-btn-ghost" data-qz-giveup>Give up</button>
+                <button type="button" class="qz-btn-ghost" data-qz-giveup disabled>Give up</button>
             </div>
         </div>
 
@@ -62,6 +66,11 @@
             <div class="flex flex-col items-center gap-3">
                 <div class="qz-board-wrap" data-qz-board-wrap>
                     <div class="qz-board" data-qz-board role="application" aria-label="Battle board"></div>
+                    <div class="qz-panel absolute inset-x-6 top-1/3 flex flex-col items-center gap-3 p-6 text-center" data-qz-board-placeholder>
+                        <img src="{{ asset('images/brand/qwarterz-mark.png') }}" alt="" class="size-14">
+                        <p class="text-lg font-extrabold">{{ $isDuel ? 'Duel' : 'Group' }} · {{ $battle->level->label() }}</p>
+                        <p class="text-sm text-slate-300">The board appears for everyone at the same moment when the game starts.</p>
+                    </div>
                     <div class="qz-countdown" data-qz-countdown hidden></div>
                 </div>
                 <p class="qz-hint" data-qz-hint aria-live="polite"></p>

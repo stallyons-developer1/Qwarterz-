@@ -49,6 +49,15 @@ Route::middleware(['auth', 'feature:multiplayer'])->group(function () {
         ->name('battles.challenge');
 });
 
+// Group (3–21 players, same board) — needs the Ranked plan on Qwarterz.com, free on Breeze
+Route::middleware(['auth', 'feature:group'])->group(function () {
+    Route::get('/group', [LobbyController::class, 'group'])->name('group');
+    Route::get('/group/rooms', [LobbyController::class, 'rooms'])->name('group.rooms');
+    Route::post('/battles/group', [BattleController::class, 'createGroup'])
+        ->middleware('throttle:10,1')
+        ->name('battles.group');
+});
+
 // Battle pages and actions (the player must be in the battle)
 Route::middleware('auth')->prefix('battles/{battle}')->name('battles.')->group(function () {
     Route::get('/', [BattleController::class, 'show'])->name('show');
@@ -56,6 +65,9 @@ Route::middleware('auth')->prefix('battles/{battle}')->name('battles.')->group(f
     Route::post('/accept', [BattleController::class, 'accept'])->name('accept');
     Route::post('/decline', [BattleController::class, 'decline'])->name('decline');
     Route::post('/cancel', [BattleController::class, 'cancel'])->name('cancel');
+    Route::post('/join', [BattleController::class, 'join'])->name('join');
+    Route::post('/leave', [BattleController::class, 'leave'])->name('leave');
+    Route::post('/start', [BattleController::class, 'start'])->name('start');
     Route::post('/progress', [BattleController::class, 'progress'])->middleware('throttle:180,1')->name('progress');
     Route::post('/result', [BattleController::class, 'result'])->middleware('throttle:30,1')->name('result');
     Route::post('/chat', [BattleController::class, 'chat'])->middleware(['feature:messaging', 'throttle:30,1'])->name('chat');

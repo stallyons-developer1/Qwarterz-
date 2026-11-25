@@ -1,6 +1,7 @@
 // Multiplayer lobby: online players (presence channel "online"), challenge, invite friends.
 
 import { audio } from '../audio/audio.js';
+import { initInvite } from '../ui/invite.js';
 import { postJson, toast } from '../ui/toast.js';
 
 const root = document.querySelector('[data-qz-lobby]');
@@ -116,22 +117,4 @@ if (root) {
     });
 }
 
-// Invite friends dialog (any page that includes it)
-const invite = document.querySelector('[data-qz-invite]');
-if (invite) {
-    document.querySelectorAll('[data-qz-open-invite]').forEach((b) => b.addEventListener('click', () => invite.showModal()));
-    invite.querySelector('[data-qz-close-invite]').addEventListener('click', () => invite.close());
-    const share = invite.querySelector('[data-qz-share]');
-    if (navigator.share) {
-        share.hidden = false;
-        share.addEventListener('click', () => navigator.share({ text: share.dataset.text, url: share.dataset.url }).catch(() => {}));
-    }
-    invite.querySelector('[data-qz-copy]').addEventListener('click', async (e) => {
-        try {
-            await navigator.clipboard.writeText(e.currentTarget.dataset.url);
-            toast('Link copied.');
-        } catch {
-            toast(e.currentTarget.dataset.url, { ms: 10000 });
-        }
-    });
-}
+initInvite();

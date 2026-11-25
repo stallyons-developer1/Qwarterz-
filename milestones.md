@@ -142,12 +142,12 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** two subscribed players can find each other, play the same board live, chat, and get a ranked result.
 
 ## M8 — Group mode
-- [ ] Group lobby: create or join, 3 to 21 players
-- [ ] Every player gets the same board; a live leaderboard shows during the game
-- [ ] Winner is whoever has the highest points or solves the entire board first **(Q8)**
-- [ ] Final ranking of all players from 1st to last
-- [ ] Group chat (subscribers only, no profanity)
-- [ ] Group results are **not** ranked nationally
+- [x] Group lobby: create or join, 3 to 21 players
+- [x] Every player gets the same board; a live leaderboard shows during the game
+- [x] Winner is whoever has the highest points or solves the entire board first **(Q8)**
+- [x] Final ranking of all players from 1st to last
+- [x] Group chat (subscribers only, no profanity)
+- [x] Group results are **not** ranked nationally
 
 **Done when:** a group of 3 or more can play one board together and see the full 1st-to-last ranking.
 
