@@ -78,17 +78,17 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** all 4 levels can be scrambled, played by move log and solved in tests, and JS and PHP agree on every fixture.
 
 ## M2 — Board UI and controls
-- [ ] Board renders for all 4 levels and fits on desktop and mobile (21×21 included)
-- [ ] Spheres are 3D neon, glowing balls with a floating "jiggle"
-- [ ] The wireframe grid is mostly invisible but shows where spheres can go, including in the center
-- [ ] The board is slightly transparent over the background
-- [ ] Pregame marking: base-color frames or highlights on each Quarter
-- [ ] Hold the end piece until the option appears (**Slide Row** / **Spin Row**), then drag to push or pull; works with touch and mouse
-- [ ] Spin animation (180°/360°); Swap button, then tap 2 Quarters, with a swap animation
-- [ ] HUD: count-up timer, moves, points, and the "+300" / "+100 bonus" animations
-- [ ] Short how-to instructions shown beside the board
-- [ ] Win screen; on fail or quit, a random **failure message** from the spec list
-- [ ] Undo is not in the spec, so it is not added
+- [x] Board renders for all 4 levels and fits on desktop and mobile (21×21 included)
+- [x] Spheres are 3D neon, glowing balls with a floating "jiggle"
+- [x] The wireframe grid is mostly invisible but shows where spheres can go, including in the center
+- [x] The board is slightly transparent over the background
+- [x] Pregame marking: base-color frames or highlights on each Quarter
+- [x] Hold the end piece until the option appears (**Slide Row** / **Spin Row**), then drag to push or pull; works with touch and mouse
+- [x] Spin animation (180°/360°); Swap button, then tap 2 Quarters, with a swap animation
+- [x] HUD: count-up timer, moves, points, and the "+300" / "+100 bonus" animations
+- [x] Short how-to instructions shown beside the board
+- [x] Win screen; on fail or quit, a random **failure message** from the spec list
+- [x] Undo is not in the spec, so it is not added
 
 **Done when:** a full Solo game is playable in the browser on all 4 levels, on phone and desktop.
 
