@@ -11,7 +11,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Stripe posts webhooks without a CSRF token (Cashier checks the Stripe signature instead).
+        $middleware->validateCsrfTokens(except: ['stripe/*']);
+
+        $middleware->alias([
+            'paid-edition' => \App\Http\Middleware\PaidEditionOnly::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -119,14 +119,14 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** a logged-in player's Solo results are checked, saved, and shown in history and personal bests.
 
 ## M6 — Payments and subscriptions (Stripe)
-- [ ] Install Laravel Cashier (Stripe); set up products and prices in Stripe
-- [ ] Plans:
+- [x] Install Laravel Cashier (Stripe); set up products and prices in Stripe (`php artisan plans:setup-stripe` creates them once Stripe test keys are in `.env`)
+- [x] Plans:
   - **Ranked** $4.99/mo: national ranking + Multiplayer + Group + Messaging
   - **No Ads** $6.99/mo
   - **Advertiser** $11.99/mo: can upload ads
-- [ ] Stripe Checkout, Billing Portal (cancel or change), Stripe webhooks
-- [ ] Feature gates (middleware or policies) per plan, turned off on the Breeze edition
-- [ ] Stripe only; Square is not included **(Q11)**
+- [x] Stripe Checkout, Billing Portal (cancel or change), Stripe webhooks
+- [x] Feature gates (middleware or policies) per plan, turned off on the Breeze edition
+- [x] Stripe only; Square is not included **(Q11)**
 
 **Done when:** test-mode subscriptions unlock and lock the right features from start through cancel.
 

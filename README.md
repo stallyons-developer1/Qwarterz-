@@ -46,3 +46,12 @@ To force one locally, set `EDITION=breeze` or `EDITION=qwarterz`.
 php artisan test              # PHP (PHPUnit)
 npm test                      # JS game engine (node:test, no extra packages)
 ```
+
+## Payments (Stripe)
+
+1. Put the Stripe keys in `.env`: `STRIPE_KEY`, `STRIPE_SECRET`.
+2. Create the products and monthly prices: `php artisan plans:setup-stripe`, then copy the printed `STRIPE_PRICE_*` lines into `.env`.
+3. In the Stripe dashboard, add a webhook to `https://<your-domain>/stripe/webhook` with the `customer.subscription.*`, `customer.updated`, `customer.deleted` and `invoice.payment_action_required` events, and put its signing secret in `STRIPE_WEBHOOK_SECRET`. Locally: `stripe listen --forward-to 127.0.0.1:8000/stripe/webhook`.
+
+Give a player a plan without paying (support or local testing): `php artisan plans:grant player@example.com ranked --days=30`.
+

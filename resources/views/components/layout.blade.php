@@ -73,6 +73,9 @@
                             <p class="truncate px-3 pb-1 pt-2 text-xs text-slate-400">{{ auth()->user()->name }}</p>
                             <a href="{{ route('profile') }}">Profile</a>
                             <a href="{{ route('history') }}">History &amp; best times</a>
+                            @if ($edition->hasPaidFeatures())
+                                <a href="{{ route('billing') }}">Plans &amp; billing</a>
+                            @endif
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit">Log out</button>
