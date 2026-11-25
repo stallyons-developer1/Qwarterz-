@@ -84,4 +84,21 @@ return [
     */
     'breeze_free_features' => ['multiplayer', 'group', 'messaging'],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Battles (Multiplayer duels and Group games)
+    |--------------------------------------------------------------------------
+    */
+
+    'battles' => [
+        'duel_minutes' => 15,           // time cap; at the cap the most points wins (Q7)
+        'group_minutes' => 20,
+        'challenge_seconds' => 60,      // a challenge expires if not accepted
+        'countdown_seconds' => 5,       // 3-2-1 before the clock starts
+        'finish_window_seconds' => 60,  // Group: time left for others after the first solve (Q8)
+        'submit_grace_seconds' => 30,   // late results after the cap still count
+        'group_min_players' => 3,
+        'group_max_players' => 21,
+    ],
+
 ];

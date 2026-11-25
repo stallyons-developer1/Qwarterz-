@@ -68,6 +68,25 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
     }
 
+    /** What other players see (online list, battle scoreboard). */
+    public function presenceInfo(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'avatar' => $this->avatarUrl(),
+            'country' => $this->country,
+        ];
+    }
+
+    /**
+     * @return HasMany<BattlePlayer, $this>
+     */
+    public function battlePlayers(): HasMany
+    {
+        return $this->hasMany(BattlePlayer::class);
+    }
+
     public function countryName(): ?string
     {
         return Countries::name($this->country);

@@ -117,3 +117,6 @@ document.addEventListener('click', (e) => {
 initMuteButton();
 initSettingsDialog();
 initModeSounds();
+
+// Realtime (Pusher) only for logged-in players; loaded as its own chunk.
+if (window.QZ?.realtime) import('./live.js');

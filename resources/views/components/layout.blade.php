@@ -1,6 +1,16 @@
 @props(['title' => null, 'bodyClass' => ''])
 @php
     $backgrounds = config('qwarterz.backgrounds');
+    $me = auth()->user();
+    $realtime = $me ? \App\Support\Realtime::clientConfig() : null;
+    if ($realtime) {
+        $realtime += [
+            'userId' => $me->id,
+            'edition' => $edition->value,
+            'online' => $me->canUse('multiplayer') || $me->canUse('group'),
+            'messaging' => $me->canUse('messaging'),
+        ];
+    }
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -25,6 +35,7 @@
             backgroundUrl: @json(asset('images/backgrounds')),
             serverSettings: @json(auth()->user()?->settings),
             settingsUrl: @json(auth()->check() ? route('settings.update') : null),
+            realtime: @json($realtime),
         };
         (function () {
             var s = window.QZ.serverSettings || {};
@@ -73,6 +84,12 @@
                             <p class="truncate px-3 pb-1 pt-2 text-xs text-slate-400">{{ auth()->user()->name }}</p>
                             <a href="{{ route('profile') }}">Profile</a>
                             <a href="{{ route('history') }}">History &amp; best times</a>
+                            @if ($me->canUse('multiplayer'))
+                                <a href="{{ route('multiplayer') }}">Multiplayer</a>
+                            @endif
+                            @if ($me->canUse('messaging'))
+                                <a href="{{ route('messages.index') }}">Messages</a>
+                            @endif
                             @if ($edition->hasPaidFeatures())
                                 <a href="{{ route('billing') }}">Plans &amp; billing</a>
                             @endif
@@ -103,6 +120,24 @@
     </div>
 
     <x-settings-dialog :backgrounds="$backgrounds" />
+
+    @if ($realtime)
+        {{-- Incoming duel challenge (any page) --}}
+        <dialog class="qz-dialog" data-qz-challenge aria-labelledby="qz-challenge-title">
+            <div class="flex flex-col items-center gap-3">
+                <span class="qz-avatar size-16 text-2xl" data-qz-challenge-avatar></span>
+                <h2 id="qz-challenge-title" class="text-xl font-extrabold" data-qz-challenge-title></h2>
+                <p class="text-sm text-slate-300">Same board for both of you. First to solve it wins.</p>
+                <p class="text-xs text-slate-400" data-qz-challenge-timer></p>
+                <div class="mt-2 flex gap-3">
+                    <button type="button" class="qz-btn" data-qz-challenge-accept>Accept</button>
+                    <button type="button" class="qz-btn-ghost" data-qz-challenge-decline>Decline</button>
+                </div>
+            </div>
+        </dialog>
+    @endif
+
+    <div class="qz-toasts" data-qz-toasts aria-live="polite"></div>
 
     @stack('scripts')
 </body>

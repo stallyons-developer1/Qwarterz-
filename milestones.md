@@ -131,13 +131,13 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** test-mode subscriptions unlock and lock the right features from start through cancel.
 
 ## M7 — Realtime, Multiplayer and Messaging
-- [ ] Install broadcasting with Pusher, plus Laravel Echo
-- [ ] Online players list (presence channel), so players can see who is active and challenge them
-- [ ] Challenge, accept and decline flow; both players get the **same board** (same seed)
-- [ ] Live opponent progress (points, matched rows, finished); result screen **(Q7)**
-- [ ] Multiplayer results are **ranked**
-- [ ] Messaging: 1-to-1 and in-game chat, subscribers only, with the profanity filter
-- [ ] Invite friends by SMS from inside the site **(Q12)**
+- [x] Install broadcasting with Pusher, plus Laravel Echo
+- [x] Online players list (presence channel), so players can see who is active and challenge them
+- [x] Challenge, accept and decline flow; both players get the **same board** (same seed)
+- [x] Live opponent progress (points, matched rows, finished); result screen **(Q7)**
+- [x] Multiplayer results are **ranked**
+- [x] Messaging: 1-to-1 and in-game chat, subscribers only, with the profanity filter
+- [x] Invite friends by SMS from inside the site **(Q12)**
 
 **Done when:** two subscribed players can find each other, play the same board live, chat, and get a ranked result.
 

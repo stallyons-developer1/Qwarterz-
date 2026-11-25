@@ -14,8 +14,8 @@
         [
             'name' => $paid ? 'Multiplayer' : 'Multiplayer + Messaging',
             'text' => '2 players battle on the same board. See who is online, challenge them and chat.',
-            'href' => null,
-            'badges' => array_values(array_filter([$paid ? ['Subscription', 'is-paid'] : ['Free', ''], ['Coming soon', 'is-soon']])),
+            'href' => route('multiplayer'),
+            'badges' => [$paid ? ['Ranked plan', 'is-paid'] : ['Free', '']],
         ],
         [
             'name' => 'Group',

@@ -65,10 +65,17 @@ const storage = {
     },
 };
 
-class PlayController {
-    constructor(root, config) {
+/**
+ * One board on the page. Solo uses it as is; battles pass hooks:
+ *   onMove(game, result, move)  after every applied move
+ *   onWin(game, log)            instead of the Solo win dialog + save
+ *   onGiveUp(game, log)         instead of the Solo give-up dialog
+ */
+export class PlayController {
+    constructor(root, config, hooks = {}) {
         this.root = root;
         this.config = config;
+        this.hooks = hooks;
         this.level = LEVELS[config.level];
         this.game = createGame({ level: config.level, seed: config.seed });
         this.log = [];
@@ -106,7 +113,7 @@ class PlayController {
     }
 
     bindButtons() {
-        this.$('[data-qz-start]').addEventListener('click', () => this.start());
+        this.$('[data-qz-start]')?.addEventListener('click', () => this.start());
         this.$('[data-qz-swap]').addEventListener('click', () => this.toggleSwap());
         this.$('[data-qz-giveup]').addEventListener('click', () => this.giveUp());
         this.root.querySelectorAll('[data-qz-close]').forEach((button) =>
@@ -134,10 +141,13 @@ class PlayController {
         });
     }
 
-    start() {
-        this.$('[data-qz-pregame]').hidden = true;
+    /** Starts the clock. offsetMs: how long ago the game really started (battles sync to the server). */
+    start({ offsetMs = 0 } = {}) {
+        if (this.state !== 'pregame') return;
+        const pregame = this.$('[data-qz-pregame]');
+        if (pregame) pregame.hidden = true;
         this.boardEl.classList.remove('is-pregame');
-        this.startedAt = performance.now();
+        this.startedAt = performance.now() - offsetMs;
         this.state = 'idle';
         this.timer = setInterval(() => this.updateClock(), 250);
         this.hint('Hold the first or last sphere of a row until the options appear.');
@@ -500,6 +510,7 @@ class PlayController {
         audio.sfx(timed.t, timed);
         await this.view.animate(before, this.game.board, timed);
         result.matched.forEach((match, i) => setTimeout(() => this.view.celebrate(match), i * 140));
+        this.hooks.onMove?.(this.game, result, timed);
         if (result.matched.length) {
             audio.sfx('match');
             if (result.matched.some((m) => m.bonus)) audio.sfx('bonus');
@@ -510,6 +521,7 @@ class PlayController {
             this.finish();
             return;
         }
+        if (this.state === 'over') return; // a battle ended while the move was animating
         this.state = 'idle';
         this.hint('');
     }
@@ -517,8 +529,11 @@ class PlayController {
     updateHud() {
         this.$('[data-qz-moves]').textContent = this.game.moves;
         this.$('[data-qz-points]').textContent = this.game.points.toLocaleString();
-        const best = this.bestTime();
-        this.$('[data-qz-best]').textContent = best !== null ? formatTime(best) : '--:--';
+        const bestEl = this.$('[data-qz-best]');
+        if (bestEl) {
+            const best = this.bestTime();
+            bestEl.textContent = best !== null ? formatTime(best) : '--:--';
+        }
         this.updateClock();
     }
 
@@ -544,6 +559,12 @@ class PlayController {
         audio.stopAffirmations();
         setTimeout(() => audio.sfx('win'), 300);
         this.updateClock();
+
+        if (this.hooks.onWin) {
+            this.hint('Board complete!');
+            this.hooks.onWin(this.game, this.log);
+            return;
+        }
 
         const time = this.game.finishedMs;
         const dialog = this.$('[data-qz-win]');
@@ -607,8 +628,22 @@ class PlayController {
         }).catch(() => {});
     }
 
+    /** Freezes the board (battle over). */
+    stop() {
+        if (this.state === 'over') return;
+        this.clearSelection();
+        this.toggleSwap(false);
+        this.state = 'over';
+        clearInterval(this.timer);
+        audio.stopAffirmations();
+    }
+
     giveUp() {
         if (this.state === 'over') return;
+        if (this.hooks.onGiveUp) {
+            this.hooks.onGiveUp(this.game, this.log);
+            return;
+        }
         const dialog = this.$('[data-qz-fail]');
         const message = randomFailureMessage();
         dialog.querySelector('[data-qz-fail-message]').textContent = message;
@@ -621,7 +656,8 @@ class PlayController {
     }
 }
 
-const root = document.querySelector('[data-qz-play]');
+// Solo page: start automatically. Battle pages create their own controller (battle.js).
+const root = document.querySelector('[data-qz-play]:not([data-qz-battle])');
 if (root) {
     const config = JSON.parse(document.getElementById('qz-config').textContent);
     window.qwarterz = new PlayController(root, config);

@@ -55,3 +55,15 @@ npm test                      # JS game engine (node:test, no extra packages)
 
 Give a player a plan without paying (support or local testing): `php artisan plans:grant player@example.com ranked --days=30`.
 
+## Realtime (Pusher)
+
+Multiplayer, Group and Messaging use Pusher Channels through Laravel Echo.
+
+1. Create a Channels app on pusher.com and put `PUSHER_APP_ID`, `PUSHER_APP_KEY`, `PUSHER_APP_SECRET`, `PUSHER_APP_CLUSTER` in `.env` (leave `PUSHER_HOST` empty, `PUSHER_PORT=443`, `PUSHER_SCHEME=https`).
+2. In the Pusher app settings, nothing else is needed (no client events are used).
+3. Run the scheduler so old challenges expire and battles end at the time cap: `php artisan schedule:work` (or a cron calling `php artisan schedule:run` every minute).
+
+Locally you can use any Pusher-compatible server instead (for example Laravel Reverb or Soketi in a separate project): set `PUSHER_HOST`, `PUSHER_PORT` and `PUSHER_SCHEME=http` to point at it.
+
+Note: `php artisan serve` handles one request at a time, so testing with several browsers is slow; one server per browser (different ports) works fine.
+
