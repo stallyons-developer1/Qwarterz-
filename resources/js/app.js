@@ -107,6 +107,13 @@ function initModeSounds() {
 
 if (window.QZ) window.QZ.audio = audio; // handy for debugging in the console
 
+// Close the account menu when clicking elsewhere.
+document.addEventListener('click', (e) => {
+    document.querySelectorAll('details[data-qz-user-menu][open]').forEach((menu) => {
+        if (!menu.contains(e.target)) menu.removeAttribute('open');
+    });
+});
+
 initMuteButton();
 initSettingsDialog();
 initModeSounds();

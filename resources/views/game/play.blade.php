@@ -6,7 +6,7 @@
     <x-slot:header>
         <div class="flex items-center gap-3">
             <span class="text-sm font-extrabold text-slate-300 sm:hidden">{{ $level->label() }}</span>
-            <a href="{{ route('solo') }}" class="qz-btn-ghost text-sm">Levels</a>
+            <a href="{{ route('solo') }}" class="qz-btn-ghost text-sm" data-qz-leave>Levels</a>
         </div>
     </x-slot:header>
 
@@ -57,6 +57,9 @@
                 </div>
 
                 <p class="qz-hint" data-qz-hint aria-live="polite"></p>
+                @guest
+                    <p class="-mt-2 text-xs text-slate-400">Playing as a guest. <a href="{{ route('login') }}" class="qz-link">Log in</a> to save your results.</p>
+                @endguest
             </div>
 
             <details class="rounded-2xl border border-white/10 bg-[rgba(16,20,48,.55)] p-4 text-sm text-slate-300 lg:sticky lg:top-4" open>
@@ -76,15 +79,21 @@
 
         <dialog class="qz-dialog" data-qz-win>
             <h2 class="text-2xl font-extrabold">Board complete!</h2>
-            <p class="mt-1 text-amber-200" data-qz-win-record>New best time!</p>
+            <p class="mt-1 text-amber-200" data-qz-win-record hidden>New best time!</p>
             <dl class="mt-5 grid grid-cols-3 gap-3">
                 <div><dt class="qz-stat-label">Time</dt><dd class="text-xl font-extrabold" data-qz-win-time></dd></div>
                 <div><dt class="qz-stat-label">Moves</dt><dd class="text-xl font-extrabold" data-qz-win-moves></dd></div>
                 <div><dt class="qz-stat-label">Points</dt><dd class="text-xl font-extrabold" data-qz-win-points></dd></div>
             </dl>
-            <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <p class="qz-save-state mt-4 text-sm" data-qz-win-saved data-state="">
+                <span data-show="checking" class="text-slate-300">Checking your result…</span>
+                <span data-show="saved" class="text-emerald-300">Result checked and saved.</span>
+                <span data-show="error" class="text-rose-300" data-qz-save-error></span>
+                <span data-show="guest" class="text-slate-300"><a href="{{ route('login') }}" class="qz-link">Log in</a> to save your results and best times.</span>
+            </p>
+            <div class="mt-5 flex flex-wrap justify-center gap-3">
                 <button type="button" class="qz-btn" data-qz-new-board>Play again</button>
-                <a href="{{ route('solo') }}" class="qz-btn-ghost">Change level</a>
+                <a href="{{ route('solo') }}" class="qz-btn-ghost" data-qz-leave>Change level</a>
             </div>
         </dialog>
 
@@ -93,7 +102,7 @@
             <div class="mt-6 flex flex-wrap justify-center gap-3">
                 <button type="button" class="qz-btn" data-qz-close>Keep playing</button>
                 <button type="button" class="qz-btn-ghost" data-qz-new-board>New board</button>
-                <a href="{{ route('solo') }}" class="qz-btn-ghost">Change level</a>
+                <a href="{{ route('solo') }}" class="qz-btn-ghost" data-qz-leave>Change level</a>
             </div>
         </dialog>
     </div>

@@ -19,8 +19,11 @@ composer install
 cp .env.example .env          # then set DB_* values
 php artisan key:generate
 php artisan migrate
+php artisan storage:link      # profile pictures
 npm install
 ```
+
+Emails (verification, password reset) go to `storage/logs/laravel.log` locally (`MAIL_MAILER=log`).
 
 Create the database first, for example: `CREATE DATABASE qwarterz CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
 

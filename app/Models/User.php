@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Game\Level;
+use App\Support\Countries;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -22,6 +26,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'country',
     ];
 
     /**
@@ -44,6 +49,33 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'settings' => 'array',
         ];
+    }
+
+    /**
+     * @return HasMany<SoloGame, $this>
+     */
+    public function soloGames(): HasMany
+    {
+        return $this->hasMany(SoloGame::class);
+    }
+
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
+    }
+
+    public function countryName(): ?string
+    {
+        return Countries::name($this->country);
+    }
+
+    /** Lowest winning time (ms) on a level, or null. */
+    public function bestTime(Level $level): ?int
+    {
+        $best = $this->soloGames()->where('level', $level->value)->where('status', SoloGame::WON)->min('time_ms');
+
+        return $best === null ? null : (int) $best;
     }
 }

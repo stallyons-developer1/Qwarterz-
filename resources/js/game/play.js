@@ -46,6 +46,8 @@ function formatTime(ms) {
     return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
+const csrfToken = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+
 const storage = {
     get(key) {
         try {
@@ -111,8 +113,12 @@ class PlayController {
             button.addEventListener('click', () => button.closest('dialog').close()),
         );
         this.root.querySelectorAll('[data-qz-new-board]').forEach((button) =>
-            button.addEventListener('click', () => window.location.reload()),
+            button.addEventListener('click', () => {
+                this.abandon();
+                window.location.reload();
+            }),
         );
+        document.querySelectorAll('[data-qz-leave]').forEach((link) => link.addEventListener('click', () => this.abandon()));
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
@@ -511,9 +517,16 @@ class PlayController {
     updateHud() {
         this.$('[data-qz-moves]').textContent = this.game.moves;
         this.$('[data-qz-points]').textContent = this.game.points.toLocaleString();
-        const best = storage.get(this.bestKey());
-        this.$('[data-qz-best]').textContent = best ? formatTime(Number(best)) : '--:--';
+        const best = this.bestTime();
+        this.$('[data-qz-best]').textContent = best !== null ? formatTime(best) : '--:--';
         this.updateClock();
+    }
+
+    /** Best time: from the account when logged in, otherwise from this browser. */
+    bestTime() {
+        if (this.config.loggedIn) return this.config.bestMs ?? null;
+        const stored = Number(storage.get(this.bestKey()));
+        return stored > 0 ? stored : null;
     }
 
     updateClock() {
@@ -533,18 +546,65 @@ class PlayController {
         this.updateClock();
 
         const time = this.game.finishedMs;
-        const previous = Number(storage.get(this.bestKey())) || null;
-        const record = previous === null || time < previous;
-        if (record) storage.set(this.bestKey(), String(time));
-        this.updateHud();
-
         const dialog = this.$('[data-qz-win]');
         dialog.querySelector('[data-qz-win-time]').textContent = formatTime(time);
         dialog.querySelector('[data-qz-win-moves]').textContent = this.game.moves;
         dialog.querySelector('[data-qz-win-points]').textContent = this.game.points.toLocaleString();
-        dialog.querySelector('[data-qz-win-record]').hidden = !record;
+        const record = dialog.querySelector('[data-qz-win-record]');
+        const saved = dialog.querySelector('[data-qz-win-saved]');
+        record.hidden = true;
         this.hint('Board complete!');
         setTimeout(() => dialog.showModal(), 700);
+
+        if (!this.config.loggedIn) {
+            const previous = this.bestTime();
+            record.hidden = !(previous === null || time < previous);
+            if (!record.hidden) storage.set(this.bestKey(), String(time));
+            saved.dataset.state = 'guest';
+            this.updateHud();
+            return;
+        }
+
+        saved.dataset.state = 'checking';
+        this.submitResult()
+            .then((data) => {
+                saved.dataset.state = 'saved';
+                record.hidden = !data.isBest;
+                this.config.bestMs = data.bestMs;
+                this.updateHud();
+            })
+            .catch((message) => {
+                saved.dataset.state = 'error';
+                saved.querySelector('[data-qz-save-error]').textContent = String(message);
+            });
+    }
+
+    /** Sends the move log; the server replays it and saves the checked result. */
+    async submitResult() {
+        let response;
+        try {
+            response = await fetch(this.config.finishUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrfToken() },
+                body: JSON.stringify({ moves: this.log }),
+            });
+        } catch {
+            throw 'No connection. Your result was not saved.';
+        }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw data.message ?? 'Your result could not be saved.';
+        return data;
+    }
+
+    /** Tells the server this board was left unfinished (logged-in players only). */
+    abandon() {
+        if (!this.config.loggedIn || this.game.won || this.abandoned) return;
+        this.abandoned = true;
+        fetch(this.config.abandonUrl, {
+            method: 'POST',
+            keepalive: true,
+            headers: { Accept: 'application/json', 'X-CSRF-TOKEN': csrfToken() },
+        }).catch(() => {});
     }
 
     giveUp() {

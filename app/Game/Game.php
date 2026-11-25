@@ -41,6 +41,14 @@ final class Game
 
     public int $lastMatchMs = 0;
 
+    /**
+     * Tests only: replaces the random scramble (fn (int $n, int $seed): list<int>) so a test can
+     * start from a board it knows how to solve. Always null in the app.
+     *
+     * @var (\Closure(int, int): list<int>)|null
+     */
+    public static ?\Closure $scrambleUsing = null;
+
     public int $lastMs = 0;
 
     public bool $won = false;
@@ -122,6 +130,10 @@ final class Game
      */
     public static function scramble(int $n, int $seed): array
     {
+        if (self::$scrambleUsing !== null) {
+            return (self::$scrambleUsing)($n, $seed);
+        }
+
         $rng = new Rng($seed);
         $target = self::targetCells($n);
         $positions = [];

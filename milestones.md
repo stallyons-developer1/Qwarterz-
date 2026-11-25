@@ -110,11 +110,11 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** all audio plays during the game and every channel can be muted or adjusted.
 
 ## M5 — Accounts and Solo mode
-- [ ] Register, login, logout, password reset and email verification (Fortify + Blade)
-- [ ] Profile: display name, country, avatar, audio settings
-- [ ] Solo: the server issues a seed, the game is played, and the move log is submitted and checked
-- [ ] Game history and personal best (lowest time) per level
-- [ ] Guest play for Solo without saving results **(Q16)**
+- [x] Register, login, logout, password reset and email verification (Fortify + Blade)
+- [x] Profile: display name, country, avatar, audio settings
+- [x] Solo: the server issues a seed, the game is played, and the move log is submitted and checked
+- [x] Game history and personal best (lowest time) per level
+- [x] Guest play for Solo without saving results **(Q16)**
 
 **Done when:** a logged-in player's Solo results are checked, saved, and shown in history and personal bests.
 

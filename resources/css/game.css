@@ -451,6 +451,17 @@
         color: var(--qz-text-dim);
     }
 
+    .qz-save-state [data-show] {
+        display: none;
+    }
+
+    .qz-save-state[data-state="checking"] [data-show="checking"],
+    .qz-save-state[data-state="saved"] [data-show="saved"],
+    .qz-save-state[data-state="error"] [data-show="error"],
+    .qz-save-state[data-state="guest"] [data-show="guest"] {
+        display: inline;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .qz-sphere-body {
             animation: none;

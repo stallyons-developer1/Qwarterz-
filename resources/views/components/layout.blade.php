@@ -16,7 +16,7 @@
     <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
 
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=nunito:400,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=nunito:400,600,700,800,900&display=swap" rel="stylesheet">
 
     <script>
         // Settings shared with the page scripts, plus the space background chosen before first paint.
@@ -44,14 +44,14 @@
     <div class="starfield" aria-hidden="true"></div>
 
     <div class="relative z-10 flex min-h-dvh flex-col">
-        <header class="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <header class="flex items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
             <a href="{{ url('/') }}" class="flex items-center gap-2" aria-label="{{ $edition->siteName() }} home">
                 <img src="{{ asset('images/brand/qwarterz-mark.png') }}" alt="" class="size-9 drop-shadow-[0_0_10px_rgba(255,255,255,.25)]">
-                <x-wordmark class="text-xl max-[380px]:hidden" />
+                <x-wordmark class="text-xl max-sm:hidden" />
             </a>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2">
                 {{ $header ?? '' }}
-                <button type="button" class="qz-icon-btn" data-qz-mute aria-pressed="false" aria-label="Mute all sound">
+                <button type="button" class="qz-icon-btn max-sm:hidden" data-qz-mute aria-pressed="false" aria-label="Mute all sound">
                     <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
                         <path data-qz-sound-waves d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
@@ -64,6 +64,24 @@
                         <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>
                     </svg>
                 </button>
+                @auth
+                    <details class="relative" data-qz-user-menu>
+                        <summary class="list-none cursor-pointer" aria-label="Account menu">
+                            <x-avatar :user="auth()->user()" class="size-10 border border-white/30 text-base" />
+                        </summary>
+                        <nav class="qz-menu">
+                            <p class="truncate px-3 pb-1 pt-2 text-xs text-slate-400">{{ auth()->user()->name }}</p>
+                            <a href="{{ route('profile') }}">Profile</a>
+                            <a href="{{ route('history') }}">History &amp; best times</a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit">Log out</button>
+                            </form>
+                        </nav>
+                    </details>
+                @else
+                    <a href="{{ route('login') }}" class="qz-btn-ghost text-sm">Log in</a>
+                @endauth
             </div>
         </header>
 
