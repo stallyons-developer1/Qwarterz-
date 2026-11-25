@@ -23,4 +23,26 @@ return [
         explode(',', (string) env('BREEZE_DOMAINS', 'breezeqwarterz.com,www.breezeqwarterz.com'))
     ))),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Space backgrounds
+    |--------------------------------------------------------------------------
+    |
+    | Files live in public/images/backgrounds/{key}.jpg (+ {key}-thumb.jpg).
+    | A random one is used for each board unless the player picks one.
+    |
+    */
+
+    'backgrounds' => [
+        'cosmic-cliffs' => 'Cosmic Cliffs (Carina Nebula)',
+        'pillars' => 'Pillars of Creation',
+        'helix' => 'Helix Nebula',
+        'crab' => 'Crab Nebula',
+        'orion' => 'Orion Nebula',
+        'tarantula' => 'Tarantula Nebula',
+        'helix-infrared' => 'Helix Nebula (infrared)',
+    ],
+
+    'background_credit' => 'Space images: NASA, ESA, CSA, STScI and NASA/JPL-Caltech.',
+
 ];

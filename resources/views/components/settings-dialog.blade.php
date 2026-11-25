@@ -1,0 +1,25 @@
+@props(['backgrounds'])
+<dialog class="qz-dialog qz-settings" data-qz-settings aria-labelledby="qz-settings-title">
+    <div class="flex items-center justify-between">
+        <h2 id="qz-settings-title" class="text-xl font-extrabold">Settings</h2>
+        <button type="button" class="qz-icon-btn" data-qz-close-settings aria-label="Close settings">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+    </div>
+
+    <section class="mt-5 text-left">
+        <h3 class="qz-stat-label">Space background</h3>
+        <p class="mt-1 text-xs text-slate-400">Random changes the view with every board.</p>
+        <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Space background">
+            <button type="button" class="qz-bg-choice is-random" data-qz-bg="random" role="radio">
+                <span>Random</span>
+            </button>
+            @foreach ($backgrounds as $key => $label)
+                <button type="button" class="qz-bg-choice" data-qz-bg="{{ $key }}" role="radio" title="{{ $label }}"
+                        style="background-image: url('{{ asset('images/backgrounds/'.$key.'-thumb.jpg') }}')">
+                    <span class="sr-only">{{ $label }}</span>
+                </button>
+            @endforeach
+        </div>
+    </section>
+</dialog>

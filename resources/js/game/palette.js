@@ -1,28 +1,57 @@
-// Calming sphere colors (no bright, intense red). Each game picks 8 of these at random.
-// M3 refines this palette with the client; keep families clearly different from each other.
+// Calming sphere colors, taken from the spec swatches. No bright, intense red.
+//
+// Colors are grouped by hue. A game uses 8 of the 9 groups and one shade from each group,
+// so the 8 colors on a board are always easy to tell apart.
 
 import { createRng } from './rng.js';
 
-export const COLOR_FAMILIES = [
-    { name: 'Blue', hex: '#3f7fdc' },
-    { name: 'Light Blue', hex: '#80d0f4' },
-    { name: 'Teal', hex: '#2db5a3' },
-    { name: 'Green', hex: '#6cc56f' },
-    { name: 'Yellow', hex: '#f2d660' },
-    { name: 'Orange', hex: '#f2994a' },
-    { name: 'Pink', hex: '#f08dc2' },
-    { name: 'Purple', hex: '#9a6ad6' },
-    { name: 'Gold', hex: '#c99a3c' },
-    { name: 'Pearl', hex: '#e6e2f3' },
+export const COLOR_GROUPS = [
+    [
+        { name: 'Blue', hex: '#5b8fd6' },
+        { name: 'Denim', hex: '#4c72bd' },
+    ],
+    [
+        { name: 'Sky', hex: '#8fd3f5' },
+        { name: 'Light Blue', hex: '#a3dcf7' },
+    ],
+    [
+        { name: 'Teal', hex: '#3fb1a8' },
+        { name: 'Aqua', hex: '#5fd6b8' },
+    ],
+    [
+        { name: 'Green', hex: '#7cc47a' },
+        { name: 'Sage', hex: '#9fc77a' },
+    ],
+    [
+        { name: 'Yellow', hex: '#f3d978' },
+        { name: 'Gold', hex: '#dcb65e' },
+    ],
+    [
+        { name: 'Apricot', hex: '#f5a56c' },
+        { name: 'Orange', hex: '#f29a5c' },
+    ],
+    [
+        { name: 'Pink', hex: '#ef9fc6' },
+        { name: 'Rose', hex: '#e693ad' },
+    ],
+    [
+        { name: 'Violet', hex: '#a07ad6' },
+        { name: 'Lavender', hex: '#b49ce6' },
+        { name: 'Purple', hex: '#9068c8' },
+    ],
+    [
+        { name: 'Pearl', hex: '#ece8f4' },
+        { name: 'Silver', hex: '#d6dbe6' },
+    ],
 ];
 
-/** 8 colors for a game (index = color id), picked from the seed so every player of a board sees the same. */
+/** 8 colors for a game (index = color id). Picked from the seed so every player of a board sees the same. */
 export function pickColors(seed) {
     const rng = createRng((seed ^ 0x9e3779b9) >>> 0);
-    const pool = [...COLOR_FAMILIES];
-    for (let i = pool.length - 1; i > 0; i--) {
+    const groups = [...COLOR_GROUPS];
+    for (let i = groups.length - 1; i > 0; i--) {
         const j = rng.int(i + 1);
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+        [groups[i], groups[j]] = [groups[j], groups[i]];
     }
-    return pool.slice(0, 8);
+    return groups.slice(0, 8).map((shades) => shades[rng.int(shades.length)]);
 }

@@ -6,7 +6,7 @@
     <x-slot:header>
         <div class="flex items-center gap-3">
             <span class="text-sm font-extrabold text-slate-300 sm:hidden">{{ $level->label() }}</span>
-            <a href="{{ route('home') }}" class="qz-btn-ghost text-sm">Levels</a>
+            <a href="{{ route('solo') }}" class="qz-btn-ghost text-sm">Levels</a>
         </div>
     </x-slot:header>
 
@@ -84,7 +84,7 @@
             </dl>
             <div class="mt-6 flex flex-wrap justify-center gap-3">
                 <button type="button" class="qz-btn" data-qz-new-board>Play again</button>
-                <a href="{{ route('home') }}" class="qz-btn-ghost">Change level</a>
+                <a href="{{ route('solo') }}" class="qz-btn-ghost">Change level</a>
             </div>
         </dialog>
 
@@ -93,7 +93,7 @@
             <div class="mt-6 flex flex-wrap justify-center gap-3">
                 <button type="button" class="qz-btn" data-qz-close>Keep playing</button>
                 <button type="button" class="qz-btn-ghost" data-qz-new-board>New board</button>
-                <a href="{{ route('home') }}" class="qz-btn-ghost">Change level</a>
+                <a href="{{ route('solo') }}" class="qz-btn-ghost">Change level</a>
             </div>
         </dialog>
     </div>

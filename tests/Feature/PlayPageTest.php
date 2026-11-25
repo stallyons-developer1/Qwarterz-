@@ -7,9 +7,21 @@ use Tests\TestCase;
 
 class PlayPageTest extends TestCase
 {
-    public function test_home_lists_all_levels(): void
+    public function test_home_shows_the_modes(): void
     {
-        $response = $this->get('/')->assertOk();
+        $this->get('/')->assertOk()->assertSee('Spin to')->assertSee(route('solo'), false)->assertSee('Dash Contests');
+    }
+
+    public function test_breeze_home_has_no_dash_contests(): void
+    {
+        config(['qwarterz.edition' => 'breeze']);
+
+        $this->get('/')->assertOk()->assertSee('Multiplayer + Messaging')->assertDontSee('Dash Contests');
+    }
+
+    public function test_solo_page_lists_all_levels(): void
+    {
+        $response = $this->get('/solo')->assertOk();
 
         foreach (Level::cases() as $level) {
             $response->assertSee(route('play', $level), false);

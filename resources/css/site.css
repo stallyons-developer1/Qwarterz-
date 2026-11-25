@@ -1,0 +1,307 @@
+/* Site-wide look: space backdrop, header, settings, intro wheel, mode and level cards. */
+@layer components {
+    /* ------------------------------------------------------------------
+       Space backdrop (NASA image, picked in the <head> script) + stars
+       ------------------------------------------------------------------ */
+
+    .space-backdrop {
+        position: fixed;
+        inset: -4%;
+        z-index: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse at 50% 40%, rgba(5, 6, 15, 0.2) 0%, rgba(5, 6, 15, 0.7) 100%),
+            linear-gradient(rgba(5, 6, 15, 0.35), rgba(5, 6, 15, 0.55)),
+            var(--qz-bg, none) center / cover no-repeat,
+            #05060f;
+        animation: qz-drift 90s ease-in-out infinite alternate;
+    }
+
+    @keyframes qz-drift {
+        from { transform: scale(1); }
+        to { transform: scale(1.06) translate(-1%, -1%); }
+    }
+
+    .starfield {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+            radial-gradient(1px 1px at 23px 41px, #fff, transparent),
+            radial-gradient(1px 1px at 87px 133px, rgba(255, 255, 255, 0.8), transparent),
+            radial-gradient(1.5px 1.5px at 151px 71px, #dfe9ff, transparent),
+            radial-gradient(1px 1px at 199px 187px, rgba(255, 255, 255, 0.7), transparent),
+            radial-gradient(1px 1px at 41px 211px, #fff, transparent),
+            radial-gradient(1.5px 1.5px at 233px 17px, rgba(220, 230, 255, 0.9), transparent);
+        background-size: 250px 250px;
+        opacity: 0.4;
+        animation: qz-twinkle 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes qz-twinkle {
+        from { opacity: 0.25; }
+        to { opacity: 0.55; }
+    }
+
+    /* ------------------------------------------------------------------
+       Header / small controls
+       ------------------------------------------------------------------ */
+
+    .qz-wordmark {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+        filter: brightness(1.12) saturate(1.05);
+    }
+
+    .qz-icon-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        color: #dfe5ff;
+        border: 1px solid rgba(190, 205, 255, 0.28);
+        background: rgba(10, 13, 34, 0.45);
+        transition: background 0.15s;
+    }
+
+    .qz-icon-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .qz-panel {
+        border-radius: 20px;
+        border: 1px solid rgba(190, 205, 255, 0.14);
+        background: rgba(12, 16, 40, 0.62);
+        backdrop-filter: blur(6px);
+    }
+
+    /* ------------------------------------------------------------------
+       Settings dialog
+       ------------------------------------------------------------------ */
+
+    .qz-settings {
+        width: min(94vw, 520px);
+        text-align: left;
+    }
+
+    .qz-bg-choice {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        background-size: cover;
+        background-position: center;
+        border: 2px solid rgba(190, 205, 255, 0.18);
+        overflow: hidden;
+        transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .qz-bg-choice:hover {
+        transform: translateY(-1px);
+    }
+
+    .qz-bg-choice.is-selected {
+        border-color: #fff;
+        box-shadow: 0 0 16px rgba(160, 200, 255, 0.5);
+    }
+
+    .qz-bg-choice.is-random {
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 800;
+        background: conic-gradient(from 0deg, #5b8fd6, #3fb1a8, #7cc47a, #f3d978, #f5a56c, #ef9fc6, #a07ad6, #5b8fd6);
+    }
+
+    .qz-bg-choice.is-random span {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(10, 13, 34, 0.75);
+    }
+
+    .qz-toggle {
+        position: relative;
+        flex: none;
+        width: 42px;
+        height: 24px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.15);
+        transition: background 0.2s;
+    }
+
+    .qz-toggle span {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.2s;
+    }
+
+    .qz-toggle[aria-pressed="true"] {
+        background: linear-gradient(135deg, #7cc8f0, #a07ad6);
+    }
+
+    .qz-toggle[aria-pressed="true"] span {
+        transform: translateX(18px);
+    }
+
+    .qz-range {
+        accent-color: #a9c8ff;
+    }
+
+    /* ------------------------------------------------------------------
+       Intro: spinning color wheel, "Spin to Begin"
+       ------------------------------------------------------------------ */
+
+    .qz-wheel-wrap {
+        position: relative;
+        width: min(78vw, 340px);
+        aspect-ratio: 1;
+        transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .qz-wheel {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 0 30px rgba(160, 190, 255, 0.25));
+        animation: qz-wheel-idle 40s linear infinite;
+    }
+
+    @keyframes qz-wheel-idle {
+        to { transform: rotate(360deg); }
+    }
+
+    .qz-wheel.is-spinning {
+        animation: qz-wheel-spin 1.8s cubic-bezier(0.15, 0.7, 0.2, 1) forwards;
+    }
+
+    @keyframes qz-wheel-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(1080deg); }
+    }
+
+    .qz-spin-button {
+        position: absolute;
+        inset: 31%;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-weight: 900;
+        font-size: clamp(14px, 4.2vw, 19px);
+        line-height: 1.1;
+        color: #1a1f45;
+        background: radial-gradient(circle at 35% 30%, #fff, #e6ecff 60%, #cdd6f7);
+        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.15), 0 0 40px rgba(180, 200, 255, 0.45);
+        transition: transform 0.2s, box-shadow 0.2s, font-size 0.3s;
+    }
+
+    .qz-spin-button:hover {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.2), 0 0 50px rgba(180, 200, 255, 0.6);
+    }
+
+    .qz-intro.is-open .qz-wheel-wrap {
+        width: min(36vw, 140px);
+    }
+
+    .qz-intro.is-open .qz-spin-button {
+        font-size: 0;
+        pointer-events: none;
+    }
+
+    .qz-modes {
+        display: none;
+    }
+
+    .qz-intro.is-open .qz-modes {
+        display: block;
+        animation: qz-rise-in 0.6s 0.2s both;
+    }
+
+    @keyframes qz-rise-in {
+        from { opacity: 0; transform: translateY(16px); }
+    }
+
+    /* ------------------------------------------------------------------
+       Mode + level cards
+       ------------------------------------------------------------------ */
+
+    .qz-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 18px;
+        border-radius: 20px;
+        text-align: left;
+        border: 1px solid rgba(190, 205, 255, 0.14);
+        background: rgba(12, 16, 40, 0.62);
+        backdrop-filter: blur(6px);
+        transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    a.qz-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(190, 215, 255, 0.4);
+        box-shadow: 0 0 34px rgba(140, 190, 255, 0.2);
+    }
+
+    .qz-card[aria-disabled="true"] {
+        opacity: 0.75;
+    }
+
+    .qz-badge {
+        align-self: flex-start;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #1a1f45;
+        background: #c9d6ff;
+    }
+
+    .qz-badge.is-soon {
+        color: #e8ecff;
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .qz-badge.is-paid {
+        background: linear-gradient(135deg, #ffe08a, #ffb3d9);
+    }
+
+    /* Mini board preview on level cards: 3×3 quarters, center empty */
+    .qz-mini-board {
+        display: grid;
+        grid-template-columns: repeat(var(--size), 1fr);
+        gap: 2px;
+        width: 92px;
+        aspect-ratio: 1;
+        flex: none;
+    }
+
+    .qz-mini-board i {
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: 0 0 6px color-mix(in srgb, var(--c) 60%, transparent);
+    }
+
+    .qz-mini-board i.is-empty {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .space-backdrop,
+        .starfield,
+        .qz-wheel {
+            animation: none;
+        }
+    }
+}

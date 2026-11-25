@@ -1,4 +1,7 @@
 @props(['title' => null, 'bodyClass' => ''])
+@php
+    $backgrounds = config('qwarterz.backgrounds');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -8,32 +11,70 @@
     <meta name="theme-color" content="#05060f">
     <title>{{ $title ? $title.' · '.$edition->siteName() : $edition->siteName() }}</title>
 
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('images/brand/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
+
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=nunito:400,600,700,800" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=nunito:400,600,700,800,900" rel="stylesheet">
+
+    <script>
+        // Settings shared with the page scripts, plus the space background chosen before first paint.
+        window.QZ = {
+            backgrounds: @json(array_keys($backgrounds)),
+            backgroundUrl: @json(asset('images/backgrounds')),
+            serverSettings: @json(auth()->user()?->settings),
+            settingsUrl: @json(auth()->check() ? route('settings.update') : null),
+        };
+        (function () {
+            var s = window.QZ.serverSettings || {};
+            try { s = Object.assign({}, JSON.parse(localStorage.getItem('qz.settings') || '{}'), s); } catch (e) {}
+            var keys = window.QZ.backgrounds;
+            var bg = keys.indexOf(s.background) >= 0 ? s.background : keys[Math.floor(Math.random() * keys.length)];
+            document.documentElement.style.setProperty('--qz-bg', 'url("' + window.QZ.backgroundUrl + '/' + bg + '.jpg")');
+            document.documentElement.dataset.bg = bg;
+        })();
+    </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
 <body class="min-h-dvh font-sans antialiased text-slate-100 edition-{{ $edition->value }} {{ $bodyClass }}">
+    <div class="space-backdrop" aria-hidden="true"></div>
     <div class="starfield" aria-hidden="true"></div>
 
     <div class="relative z-10 flex min-h-dvh flex-col">
-        <header class="flex items-center justify-between px-4 py-3 sm:px-6">
-            <a href="{{ url('/') }}" class="flex items-center gap-2 font-extrabold tracking-wide">
-                <x-logo-mark class="size-8" />
-                <span class="text-lg">{{ $edition->siteName() }}</span>
+        <header class="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <a href="{{ url('/') }}" class="flex items-center gap-2" aria-label="{{ $edition->siteName() }} home">
+                <img src="{{ asset('images/brand/qwarterz-mark.png') }}" alt="" class="size-9 drop-shadow-[0_0_10px_rgba(255,255,255,.25)]">
+                <x-wordmark class="text-xl max-[380px]:hidden" />
             </a>
-            {{ $header ?? '' }}
+            <div class="flex items-center gap-2">
+                {{ $header ?? '' }}
+                <button type="button" class="qz-icon-btn" data-qz-open-settings aria-label="Settings">
+                    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>
+                    </svg>
+                </button>
+            </div>
         </header>
 
         <main class="flex flex-1 flex-col">
             {{ $slot }}
         </main>
 
-        <footer class="px-4 py-4 text-center text-xs text-slate-400">
-            &copy; {{ date('Y') }} {{ $edition->siteName() }}
+        <footer class="flex flex-col items-center gap-2 px-4 py-5 text-center text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span>Powered by</span>
+                <img src="{{ asset('images/brand/powered-by.png') }}" alt="Powered by logo" class="h-7 w-auto rounded">
+            </div>
+            <p>{{ config('qwarterz.background_credit') }}</p>
+            <p>&copy; {{ date('Y') }} {{ $edition->siteName() }}</p>
         </footer>
     </div>
+
+    <x-settings-dialog :backgrounds="$backgrounds" />
 
     @stack('scripts')
 </body>

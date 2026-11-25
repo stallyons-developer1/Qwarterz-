@@ -93,11 +93,11 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** a full Solo game is playable in the browser on all 4 levels, on phone and desktop.
 
 ## M3 — Look and feel
-- [ ] Calming color palette taken from the spec swatches; colors are random per game; bright red is excluded
-- [ ] Space or nebula backgrounds that rotate at random each course, or can be picked by the player **(Q15)**
-- [ ] Intro or home screen: spinning color wheel, "Spin to Begin"
-- [ ] Qwarterz logo (light and dark), favicon, mascot (Jay the eagle), "Powered By" logo **(Q14)**
-- [ ] Home, level select and mode select screens
+- [x] Calming color palette taken from the spec swatches; colors are random per game; bright red is excluded
+- [x] Space or nebula backgrounds that rotate at random each course, or can be picked by the player **(Q15)**
+- [x] Intro or home screen: spinning color wheel, "Spin to Begin"
+- [x] Qwarterz logo (light and dark), favicon, mascot (Jay the eagle), "Powered By" logo **(Q14)**
+- [x] Home, level select and mode select screens
 
 **Done when:** the whole app has the final visual style from the spec.
 
