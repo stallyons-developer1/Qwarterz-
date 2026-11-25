@@ -51,6 +51,13 @@
             </a>
             <div class="flex items-center gap-2">
                 {{ $header ?? '' }}
+                <button type="button" class="qz-icon-btn" data-qz-mute aria-pressed="false" aria-label="Mute all sound">
+                    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+                        <path data-qz-sound-waves d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+                        <path data-qz-sound-off d="m16 9 6 6m0-6-6 6" hidden/>
+                    </svg>
+                </button>
                 <button type="button" class="qz-icon-btn" data-qz-open-settings aria-label="Settings">
                     <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>

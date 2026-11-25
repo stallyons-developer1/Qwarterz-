@@ -1,17 +1,48 @@
-// Global entry: settings dialog (background picker). Page-specific modules load from their own views.
+// Global entry: sound (unlock on first tap, mute button), settings dialog, mode-select sounds.
+// Page-specific modules load from their own views.
 
+import { audio } from './audio/audio.js';
 import { applyBackground, getSettings, updateSettings } from './settings.js';
+
+// Browsers allow sound only after a user gesture: start audio on the first tap/click/key.
+const unlock = () => audio.unlock();
+window.addEventListener('pointerdown', unlock, { once: true, capture: true });
+window.addEventListener('keydown', unlock, { once: true, capture: true });
+
+function initMuteButton() {
+    const button = document.querySelector('[data-qz-mute]');
+    if (!button) return;
+    const render = () => {
+        const muted = getSettings().muted;
+        button.setAttribute('aria-pressed', String(muted));
+        button.setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute all sound');
+        button.querySelector('[data-qz-sound-waves]').toggleAttribute('hidden', muted);
+        button.querySelector('[data-qz-sound-off]').toggleAttribute('hidden', !muted);
+    };
+    button.addEventListener('click', () => {
+        audio.unlock();
+        updateSettings({ muted: !getSettings().muted });
+    });
+    window.addEventListener('qz:settings', render);
+    render();
+}
 
 function initSettingsDialog() {
     const dialog = document.querySelector('[data-qz-settings]');
     if (!dialog) return;
 
     const render = () => {
-        const { background } = getSettings();
+        const settings = getSettings();
         dialog.querySelectorAll('[data-qz-bg]').forEach((button) => {
-            const selected = button.dataset.qzBg === background;
+            const selected = button.dataset.qzBg === settings.background;
             button.classList.toggle('is-selected', selected);
             button.setAttribute('aria-checked', String(selected));
+        });
+        dialog.querySelectorAll('[data-qz-audio-toggle]').forEach((button) => {
+            button.setAttribute('aria-pressed', String(settings.audio[button.dataset.qzAudioToggle].on));
+        });
+        dialog.querySelectorAll('[data-qz-audio-volume]').forEach((input) => {
+            input.value = Math.round(settings.audio[input.dataset.qzAudioVolume].volume * 100);
         });
     };
 
@@ -34,6 +65,48 @@ function initSettingsDialog() {
             render();
         }),
     );
+
+    dialog.querySelectorAll('[data-qz-audio-toggle]').forEach((button) =>
+        button.addEventListener('click', () => {
+            const channel = button.dataset.qzAudioToggle;
+            const on = !getSettings().audio[channel].on;
+            updateSettings({ muted: on ? false : getSettings().muted, audio: { [channel]: { on } } });
+            render();
+            if (on && channel === 'sfx') audio.sfx('select');
+            if (on && channel === 'voice') audio.say('Just breathe.');
+        }),
+    );
+
+    dialog.querySelectorAll('[data-qz-audio-volume]').forEach((input) => {
+        input.addEventListener('input', () => {
+            updateSettings({ audio: { [input.dataset.qzAudioVolume]: { volume: Number(input.value) / 100 } } });
+        });
+        input.addEventListener('change', () => {
+            if (input.dataset.qzAudioVolume === 'sfx') audio.sfx('select');
+        });
+    });
 }
 
+// Mode / level cards: a soft chime, then go.
+function initModeSounds() {
+    document.querySelectorAll('a[data-qz-mode]').forEach((link) =>
+        link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            audio.unlock();
+            audio.sfx('mode');
+            setTimeout(() => (window.location.href = link.href), 180);
+        }),
+    );
+
+    window.addEventListener('qz:spin-to-begin', () => {
+        audio.unlock();
+        audio.sfx('begin');
+    });
+}
+
+if (window.QZ) window.QZ.audio = audio; // handy for debugging in the console
+
+initMuteButton();
 initSettingsDialog();
+initModeSounds();

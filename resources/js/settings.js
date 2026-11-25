@@ -5,8 +5,9 @@ const KEY = 'qz.settings';
 
 export const DEFAULT_SETTINGS = {
     background: 'random',
+    muted: false,
     audio: {
-        music: { on: true, volume: 0.45 },
+        music: { on: true, volume: 0.5 },
         sfx: { on: true, volume: 0.7 },
         voice: { on: true, volume: 0.7 },
     },
@@ -24,6 +25,7 @@ function merge(base, extra) {
     const out = structuredClone(base);
     if (!extra || typeof extra !== 'object') return out;
     if (typeof extra.background === 'string') out.background = extra.background;
+    if (typeof extra.muted === 'boolean') out.muted = extra.muted;
     for (const channel of Object.keys(out.audio)) {
         const value = extra.audio?.[channel];
         if (!value) continue;

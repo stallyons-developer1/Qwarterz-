@@ -102,10 +102,10 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** the whole app has the final visual style from the spec.
 
 ## M4 — Sound, music and voice
-- [ ] Sound effects for: moving pieces, selecting a mode, spinning a row, sliding a row (plus win and bonus)
-- [ ] Calm background music for meditation
-- [ ] Background voice speaking **all** affirmation phrases from the spec, with a radio-chatter "static" effect **(Q13)**
-- [ ] Separate mute and volume controls for sound effects, music and voice; saved per player
+- [x] Sound effects for: moving pieces, selecting a mode, spinning a row, sliding a row (plus win and bonus)
+- [x] Calm background music for meditation
+- [x] Background voice speaking **all** affirmation phrases from the spec, with a radio-chatter "static" effect **(Q13)**
+- [x] Separate mute and volume controls for sound effects, music and voice; saved per player
 
 **Done when:** all audio plays during the game and every channel can be muted or adjusted.
 

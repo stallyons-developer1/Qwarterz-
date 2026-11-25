@@ -20,6 +20,7 @@ import {
     quarterOf,
     runBounds,
 } from './engine.js';
+import { audio } from '../audio/audio.js';
 import { randomFailureMessage } from './messages.js';
 import { pickColors } from './palette.js';
 import { BoardView } from './ui/board-view.js';
@@ -134,6 +135,9 @@ class PlayController {
         this.state = 'idle';
         this.timer = setInterval(() => this.updateClock(), 250);
         this.hint('Hold the first or last sphere of a row until the options appear.');
+        audio.unlock();
+        audio.sfx('mode');
+        audio.startAffirmations();
     }
 
     elapsed() {
@@ -186,6 +190,7 @@ class PlayController {
         const options = this.optionsFor(cell.row, cell.col);
         if (!options.slides.length && !options.spins.length) {
             this.view.shake(sphere);
+            audio.sfx('error');
             this.hint('That sphere can’t move now. Hold the first or last sphere of a row that has an empty square.');
             this.pointer = null;
             return;
@@ -310,6 +315,7 @@ class PlayController {
         const axes = [...new Set([...options.slides, ...options.spins].map((o) => o.axis))];
         this.view.highlight(this.game.board, row, col, axes);
         this.showOptions();
+        audio.sfx('select');
         this.hint(
             options.slides.length
                 ? 'Drag the sphere to slide its row, or tap an arrow.'
@@ -371,6 +377,7 @@ class PlayController {
             }
             for (const spin of sel.spins) {
                 add(spin.axis === 'r' ? 'Spin Row' : 'Spin Column', () => {
+                    audio.sfx('select');
                     this.spinAxis = spin.axis;
                     this.showOptions('spin');
                 });
@@ -436,12 +443,14 @@ class PlayController {
     pickSwapQuarter({ row, col }) {
         const quarter = quarterOf(this.game.n, row, col);
         if (quarter === CENTER) {
+            audio.sfx('error');
             this.hint('The Empty center can’t be swapped. Pick an outer Quarter.');
             return;
         }
         if (this.swapFirst === null) {
             this.swapFirst = quarter;
             this.view.quarters[quarter].classList.add('is-picked');
+            audio.sfx('select');
             this.hint('Now tap the second Quarter.');
             return;
         }
@@ -469,6 +478,7 @@ class PlayController {
             result = applyMove(this.game, timed);
         } catch (error) {
             if (!(error instanceof InvalidMoveError)) throw error;
+            audio.sfx('error');
             this.view.render(this.game.board);
             this.clearSelection();
             this.hint(error.message);
@@ -481,8 +491,13 @@ class PlayController {
         this.clearSelection();
         this.state = 'busy';
 
+        audio.sfx(timed.t, timed);
         await this.view.animate(before, this.game.board, timed);
         result.matched.forEach((match, i) => setTimeout(() => this.view.celebrate(match), i * 140));
+        if (result.matched.length) {
+            audio.sfx('match');
+            if (result.matched.some((m) => m.bonus)) audio.sfx('bonus');
+        }
         this.updateHud();
 
         if (result.won) {
@@ -513,6 +528,8 @@ class PlayController {
     finish() {
         this.state = 'over';
         clearInterval(this.timer);
+        audio.stopAffirmations();
+        setTimeout(() => audio.sfx('win'), 300);
         this.updateClock();
 
         const time = this.game.finishedMs;
@@ -533,8 +550,10 @@ class PlayController {
     giveUp() {
         if (this.state === 'over') return;
         const dialog = this.$('[data-qz-fail]');
-        dialog.querySelector('[data-qz-fail-message]').textContent = randomFailureMessage();
+        const message = randomFailureMessage();
+        dialog.querySelector('[data-qz-fail-message]').textContent = message;
         dialog.showModal();
+        audio.say(message);
     }
 
     hint(text) {
