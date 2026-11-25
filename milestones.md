@@ -42,7 +42,7 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 
 - **Base Color:** each Quarter has a fixed base color, marked before the game (framed or highlighted Quarters).
   The 8 base colors are picked at random from the calming palette each game, with no bright, intense red.
-- **Scramble:** the computer scrambles the spheres at the start of each game. We scramble by applying random legal moves to a solved board, so every board can be solved.
+- **Scramble:** at the start of each game the computer shuffles all spheres across the 8 Quarters, and the center starts empty. A computer check confirmed that on all 4 levels the moves can reach every arrangement, so every shuffled board can be solved.
 - **Win:** every Quarter holds only spheres of its own base color, and the Empty center is completely empty.
 - **Slide Row:** hold the first or last sphere of a row until the option appears, then push or pull it. The whole run of spheres moves into the empty squares, and spheres bump and push their neighbors.
   - Sliding over several empty squares counts as 1 move.
@@ -58,22 +58,22 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 ---
 
 ## M0 — Project setup
-- [ ] `git init`, with the repo-local author set to `stallyons-developer1 <stallyons.tester@gmail.com>`
-- [ ] Add `feedback/` to `.gitignore` (the spec PDF lives there)
-- [ ] Install Laravel 12 in the repo root; set up MySQL `.env` and the app key; run the default migrations
-- [ ] Vite + Tailwind build works; base layout (dark, space theme placeholder)
-- [ ] Add an **Edition** config (`qwarterz` / `breeze`) chosen by domain, so every later feature can check it
-- [ ] Add a README with local run steps
+- [x] `git init`, with the repo-local author set to `stallyons-developer1 <stallyons.tester@gmail.com>`
+- [x] Add `feedback/` to `.gitignore` (the spec PDF lives there)
+- [x] Install Laravel 12 in the repo root; set up MySQL `.env` and the app key; run the default migrations
+- [x] Vite + Tailwind build works; base layout (dark, space theme placeholder)
+- [x] Add an **Edition** config (`qwarterz` / `breeze`) chosen by domain, so every later feature can check it
+- [x] Add a README with local run steps
 
 **Done when:** `php artisan serve` + `npm run dev` show the base page, the first commit is made, and `feedback/` is ignored.
 
 ## M1 — Game engine (logic only, no UI)
-- [ ] JS engine module: board model, levels (N = 2, 3, 5, 7), base colors and the empty center
-- [ ] Seeded RNG and a solvable scramble
-- [ ] Moves: Slide (rows and columns, bump/push, multi-square), Spin (180°/360°), Swap Quarters, plus the move counter
-- [ ] Matched-row detection, scoring (+300) and timed bonus (+100 within 7/12/21/30 s), and win detection
-- [ ] PHP mirror of the engine, used for server replay and validation
-- [ ] Shared JSON test fixtures so the JS and PHP engines give the same result; unit tests on both sides
+- [x] JS engine module: board model, levels (N = 2, 3, 5, 7), base colors and the empty center
+- [x] Seeded RNG and a solvable scramble
+- [x] Moves: Slide (rows and columns, bump/push, multi-square), Spin (180°/360°), Swap Quarters, plus the move counter
+- [x] Matched-row detection, scoring (+300) and timed bonus (+100 within 7/12/21/30 s), and win detection
+- [x] PHP mirror of the engine, used for server replay and validation
+- [x] Shared JSON test fixtures so the JS and PHP engines give the same result; unit tests on both sides
 
 **Done when:** all 4 levels can be scrambled, played by move log and solved in tests, and JS and PHP agree on every fixture.
 
