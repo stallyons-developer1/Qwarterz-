@@ -30,3 +30,4 @@ Thumbs.db
 /.claude/settings.local.json
 /.claude/hooks/
 /.claude/state/
+/.claude/tools/
