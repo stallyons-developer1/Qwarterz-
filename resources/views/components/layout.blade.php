@@ -91,6 +91,7 @@
                                 <a href="{{ route('messages.index') }}">Messages</a>
                             @endif
                             @if ($edition->hasPaidFeatures())
+                                <a href="{{ route('rankings') }}">Rankings</a>
                                 <a href="{{ route('billing') }}">Plans &amp; billing</a>
                             @endif
                             <form method="POST" action="{{ route('logout') }}">

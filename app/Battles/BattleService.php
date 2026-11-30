@@ -10,6 +10,7 @@ use App\Game\ResultCheck;
 use App\Models\Battle;
 use App\Models\BattlePlayer;
 use App\Models\User;
+use App\Rankings\Rating;
 use App\Support\Edition;
 use App\Support\Realtime;
 use Illuminate\Support\Facades\DB;
@@ -399,6 +400,8 @@ class BattleService
             'finished_at' => now(),
             'winner_id' => $winnerId,
         ]);
+
+        Rating::applyDuel($battle); // national ranking (ranked duels only)
     }
 
     /**
@@ -518,6 +521,7 @@ class BattleService
                     'timeMs' => $p->time_ms,
                     'verified' => $p->verified,
                     'place' => $p->place,
+                    'ratingChange' => $p->rating_change,
                 ])->values()->all(),
         ];
     }

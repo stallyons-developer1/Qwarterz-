@@ -13,7 +13,12 @@
                 <h1 class="mt-1 text-3xl font-extrabold">Challenge a player</h1>
                 <p class="mt-1 text-sm text-slate-300">Both of you get the same board. First to solve it wins{{ $edition->hasPaidFeatures() ? ' — and it counts for your national rank' : '' }}.</p>
             </div>
-            <button type="button" class="qz-btn-ghost" data-qz-open-invite>Invite friends</button>
+            <div class="flex flex-wrap gap-2">
+                @if ($edition->hasPaidFeatures())
+                    <a href="{{ route('rankings') }}" class="qz-btn-ghost">Rankings</a>
+                @endif
+                <button type="button" class="qz-btn-ghost" data-qz-open-invite>Invite friends</button>
+            </div>
         </div>
 
         <div class="grid items-start gap-5 lg:grid-cols-[1fr_320px]">

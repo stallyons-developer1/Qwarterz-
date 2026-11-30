@@ -7,6 +7,7 @@ use App\Http\Controllers\LobbyController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\PlayController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RankingController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SoloGameController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,7 @@ Route::get('/play/{level}', PlayController::class)->name('play');
 // Plans + billing (Stripe via Cashier) — Qwarterz.com only
 Route::middleware('paid-edition')->group(function () {
     Route::get('/plans', [BillingController::class, 'plans'])->name('plans');
+    Route::get('/rankings', [RankingController::class, 'index'])->name('rankings');
 
     Route::middleware('auth')->group(function () {
         Route::post('/billing/checkout/{plan}', [BillingController::class, 'checkout'])

@@ -70,6 +70,9 @@
                             </div>
                         @endif
                     @endforeach
+                    @if ($paid)
+                        <a href="{{ route('rankings') }}" class="qz-link text-sm sm:col-span-2">See the national rankings →</a>
+                    @endif
                 </div>
 
                 <aside class="flex items-center gap-3 lg:flex-col">

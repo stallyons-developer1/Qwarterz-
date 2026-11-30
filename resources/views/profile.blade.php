@@ -11,6 +11,24 @@
             </div>
         </div>
 
+        @if ($ranking)
+            <div class="qz-panel flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4" data-qz-rank-card>
+                @if ($ranking['ranked'])
+                    <div><p class="qz-stat-label">Rating</p><p class="text-2xl font-extrabold">{{ $user->rating }}</p></div>
+                    <div><p class="qz-stat-label">{{ $user->countryName() ?? 'Country' }}</p><p class="text-2xl font-extrabold">{{ $ranking['national'] ? '#'.$ranking['national'] : '—' }}</p></div>
+                    <div><p class="qz-stat-label">Worldwide</p><p class="text-2xl font-extrabold">{{ $ranking['world'] ? '#'.$ranking['world'] : '—' }}</p></div>
+                    <div><p class="qz-stat-label">W · L · D</p><p class="text-lg font-bold">{{ $user->ranked_wins }} · {{ $user->ranked_losses }} · {{ $user->ranked_draws }}</p></div>
+                    <a href="{{ route('rankings') }}" class="qz-btn-ghost ml-auto text-sm">Rankings</a>
+                    @if (! $ranking['world'])
+                        <p class="w-full text-xs text-slate-400">Win a ranked duel in Multiplayer to get your rank.{{ $user->country ? '' : ' Set your country below to be ranked nationally.' }}</p>
+                    @endif
+                @else
+                    <p class="text-sm">Get ranked in your country with the <strong>Ranked plan</strong> (${{ number_format(config('qwarterz.plans.ranked.amount'), 2) }}/month).</p>
+                    <a href="{{ route('plans') }}" class="qz-btn ml-auto px-4 py-2 text-sm">See plans</a>
+                @endif
+            </div>
+        @endif
+
         @if (! $user->hasVerifiedEmail())
             <div class="qz-panel flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm">
                 <span>Please confirm your email address. Check your inbox for the link.</span>

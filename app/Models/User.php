@@ -52,6 +52,10 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'settings' => 'array',
+            'rating' => 'integer',
+            'ranked_wins' => 'integer',
+            'ranked_losses' => 'integer',
+            'ranked_draws' => 'integer',
         ];
     }
 

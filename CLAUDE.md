@@ -43,6 +43,7 @@ php artisan battles:tidy             # expire challenges, end battles at the cap
 - **Front end** — `resources/js/game/play.js` (`PlayController`, hooks `onMove/onWin/onGiveUp`, used by Solo and battles) · `ui/board-view.js` (render/animations) · `battle.js` (battle page) · `palette.js` · `messages.js` · `audio/audio.js` (Web Audio music, SFX, device-TTS affirmations with radio static) · `settings.js` · `live.js` (Echo: challenges, online presence, DMs) · `pages/*.js` · `ui/toast.js`, `ui/invite.js`.
 - **Editions** — `app/Support/Edition.php` (by domain, or `EDITION` env); Breeze free features in `config('qwarterz.breeze_free_features')`; battles have an `edition` column; presence channel `online.{edition}`.
 - **Plans/features** — `config/qwarterz.php` (`plans`, `battles`, backgrounds); `User::canUse($feature)`; Gate `use`; middleware `feature:X` (shows upsell page) and `paid-edition`.
+- **Rankings** — `app/Rankings/Rating.php` (Elo, K=32, start 1200, applied once per ranked duel; `battle_players.rating_change`), `app/Rankings/Leaderboard.php`, `RankingController` (`/rankings`).
 - **Battles** (Multiplayer duel + Group) — `app/Battles/BattleService.php` (all rules), `BattleController`, `LobbyController`, models `Battle`/`BattlePlayer`/`Message`, events `BattleUpdated`/`ChallengeUpdated`/`MessagePosted` (`ShouldBroadcastNow`, sent via `Realtime::send`), `routes/channels.php`.
 - **Solo/accounts** — `PlayController`, `SoloGameController`, `SoloGame`; Fortify views in `resources/views/auth`; profile/history; `Support/Avatar` (GD), `Support/Countries` (intl), `Support/Profanity` (+ `config/profanity.php`).
 
@@ -59,7 +60,7 @@ php artisan battles:tidy             # expire challenges, end battles at the cap
 
 ## Decisions / defaults (until the client answers `feedback/questions.md`)
 
-Q1 Intermediate = 3×3 Quarters · Q2 a row = one Quarter row, scores once, bonus timed from the previous match · Q3 rows and columns slide, no wrap · Q4 180° reverses, 360° visual only · Q5 swap = 1 move, unlimited, not with the center · Q6 best = lowest time · Q7 duel: first solver wins, giving up loses, 15-min cap → most points (equal = draw) · Q8 group: first solver wins, others get 60 s, 20-min cap, ranked 1st–last, not nationally ranked · Q11 Stripe only · Q12 SMS via the phone's own app (`sms:` link) · Q13 generated music + device voice · Q14 brand files taken from the PDF (need high-res) · Q15 NASA/ESA images with credit · Q16 guests play Solo, nothing saved · Q18 hosting: VPS recommended over Vercel. Pending: Q9 contests (M10), Q10 ranking formula (M9), Q17 ads (M11), Q19 full affirmation list.
+Q1 Intermediate = 3×3 Quarters · Q2 a row = one Quarter row, scores once, bonus timed from the previous match · Q3 rows and columns slide, no wrap · Q4 180° reverses, 360° visual only · Q5 swap = 1 move, unlimited, not with the center · Q6 best = lowest time · Q7 duel: first solver wins, giving up loses, 15-min cap → most points (equal = draw) · Q8 group: first solver wins, others get 60 s, 20-min cap, ranked 1st–last, not nationally ranked · Q11 Stripe only · Q12 SMS via the phone's own app (`sms:` link) · Q13 generated music + device voice · Q14 brand files taken from the PDF (need high-res) · Q15 NASA/ESA images with credit · Q16 guests play Solo, nothing saved · Q18 hosting: VPS recommended over Vercel. Q10 ranking: Elo rating from ranked duels + best Solo time per level, national (player's country, US default) and worldwide, Ranked-plan players only. Pending: Q9 contests (M10), Q17 ads (M11), Q19 full affirmation list.
 
 ## How to keep context
 
@@ -70,8 +71,9 @@ Q1 Intermediate = 3×3 Quarters · Q2 a row = one Quarter row, scores once, bonu
 
 _Last updated: 2026-11-30_
 
-- **Done:** M0–M8, one local commit each (latest `8f045e9` M8 Group). 76 PHP + 15 JS tests pass. Nothing pushed.
-- **Latest session:** Stripe test keys (user) and Pusher keys (ap2) put in `.env`; Pusher checked with a read-only API call. `Realtime::clientConfig()` no longer reads `env()`. Added this CLAUDE.md, the continuity hook and memory updates.
-- **Next:** M9 National Rankings — wait for the user's go. User may first want `php artisan plans:setup-stripe` (creates test products, then add `STRIPE_PRICE_*` to `.env`) and a Stripe webhook (`stripe listen --forward-to 127.0.0.1:8000/stripe/webhook` locally).
-- **Open items:** `STRIPE_WEBHOOK_SECRET` and price IDs empty · client answers Q1–Q19 · high-res brand files · full affirmation list · real mail driver (now `log`) · hosting decision.
-- **For the user:** screenshots in `feedback/screens-m2`, `screens-m3-m5`, `screens-m6-m8`; audio preview `feedback/m4-audio/`.
+- **Done:** M0–M9, one local commit each. 84 PHP + 15 JS tests pass. Nothing pushed.
+- **Latest session:** Stripe products/prices created in test mode (`plans:setup-stripe`), price IDs in `.env`, test Checkout session works. M9 National Rankings: Elo rating from ranked duels (`app/Rankings/Rating.php`, applied in `BattleService::finalize`), boards in `app/Rankings/Leaderboard.php` (rating + best Solo time per level, national/worldwide, Ranked-plan players only), `/rankings` page (Qwarterz only), rank card on profile, rating change in duel results.
+- **User instruction:** do ONE milestone at a time when told; M10, M11, M13 are on hold until the user says to start them (said 2026-11-30: "abhi sirf M9").
+- **Next:** wait for the user. Remaining: M10 Dash Contests, M11 Ads, M12 Breeze branding, M13 Admin, M14 QA/launch.
+- **Open items:** `STRIPE_WEBHOOK_SECRET` empty (needs `stripe listen` locally / dashboard webhook in production) · client answers Q1–Q19 · high-res brand files · full affirmation list · real mail driver (now `log`) · hosting decision.
+- **For the user:** screenshots in `feedback/screens-m2`, `screens-m3-m5`, `screens-m6-m8`, `screens-m9`; audio preview `feedback/m4-audio/`.

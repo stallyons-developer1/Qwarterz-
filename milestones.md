@@ -152,9 +152,9 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** a group of 3 or more can play one board together and see the full 1st-to-last ranking.
 
 ## M9 — National Rankings
-- [ ] Ranking for subscribers only ($4.99/mo), fed by Multiplayer and Solo results **(Q10)**
-- [ ] Leaderboards per level, with national (country) and overall views
-- [ ] Rank shown on the player's profile
+- [x] Ranking for subscribers only ($4.99/mo), fed by Multiplayer and Solo results **(Q10)**
+- [x] Leaderboards per level, with national (country) and overall views
+- [x] Rank shown on the player's profile
 
 **Done when:** rankings update automatically from checked games and show only subscribed players.
 

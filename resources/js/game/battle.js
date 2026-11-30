@@ -286,7 +286,14 @@ function BattlePage(root) {
             : winner.id === me
               ? 'You win! 🏆'
               : `${winner.name} wins`;
-        dialog.querySelector('[data-qz-results-note]').textContent = battle.ranked && battle.mode === 'duel' ? 'This duel counts for your national rank.' : '';
+        const change = myPlayer()?.ratingChange;
+        const signed = (n) => (n > 0 ? `+${n}` : `${n}`);
+        dialog.querySelector('[data-qz-results-note]').textContent =
+            battle.ranked && battle.mode === 'duel'
+                ? change !== null && change !== undefined
+                    ? `Your rating: ${signed(change)}. This duel counts for your national rank.`
+                    : 'This duel counts for your national rank.'
+                : '';
         const list = dialog.querySelector('[data-qz-results-list]');
         list.innerHTML = '';
         for (const p of sortedPlayers().filter((x) => x.place)) {
@@ -294,7 +301,9 @@ function BattlePage(root) {
             li.className = `qz-player-row${p.id === me ? ' is-me' : ''}`;
             li.innerHTML = `<span class="w-8 font-black">${p.place}.</span><span class="flex-1 truncate font-bold"></span><span class="text-sm text-slate-300"></span>`;
             li.querySelector('.flex-1').textContent = p.name;
-            li.querySelector('.text-sm').textContent = p.solved ? fmt(p.timeMs) : `${p.points.toLocaleString()} pts`;
+            li.querySelector('.text-sm').textContent =
+                (p.solved ? fmt(p.timeMs) : `${p.points.toLocaleString()} pts`) +
+                (p.ratingChange !== null && p.ratingChange !== undefined ? ` · ${signed(p.ratingChange)}` : '');
             list.append(li);
         }
         if (winner?.id === me) audio.sfx('win');
