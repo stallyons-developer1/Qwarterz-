@@ -176,11 +176,11 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** an approved ad shows to regular players and never to No-Ads subscribers or on Breeze.
 
 ## M12 — Breeze edition (breezeqwarterz.com)
-- [ ] Same app, edition switched by domain: everything free, no ranking, no ads, no payments
-- [ ] Modes: Solo, Multiplayer + Messaging (see other active players to challenge), Group
-- [ ] Breeze plane logo in the upper-left corner **(Q14)**
-- [ ] Footer links: all Breeze game sites, flybreeze.com, Qwarterz.com **(Q14)**
-- [ ] "Powered By" logo + mascot
+- [x] A separate Laravel project (`STY/breezeqwarterz`, like BreezeWyngTips): everything free, no ranking, no ads, no payments
+- [x] Modes: Solo, Multiplayer + Messaging (see other active players to challenge), Group
+- [x] Breeze plane logo in the upper-left corner **(Q14)**
+- [x] Footer links: all Breeze game sites, flybreeze.com, Qwarterz.com **(Q14)**
+- [x] "Powered By" logo + mascot
 
 **Done when:** opening the Breeze domain gives the free version with Breeze branding, and no paid features appear.
 
