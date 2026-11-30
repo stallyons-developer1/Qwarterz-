@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Backgrounds;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class SettingsController extends Controller
 {
@@ -13,11 +13,9 @@ class SettingsController extends Controller
      */
     public function update(Request $request): JsonResponse
     {
-        $backgrounds = array_keys(config('qwarterz.backgrounds'));
-
         $data = $request->validate([
             'settings' => ['required', 'array'],
-            'settings.background' => ['required', 'string', Rule::in(['random', ...$backgrounds])],
+            'settings.background' => ['required', 'string', 'max:60'],
             'settings.muted' => ['required', 'boolean'],
             'settings.audio' => ['required', 'array'],
             'settings.audio.*' => ['array'],
@@ -33,8 +31,14 @@ class SettingsController extends Controller
             }
         }
 
+        // a background the admin has since hidden or removed falls back to random
+        $background = $data['settings']['background'];
+        if (! in_array($background, Backgrounds::keys(), true)) {
+            $background = 'random';
+        }
+
         $request->user()->forceFill(['settings' => [
-            'background' => $data['settings']['background'],
+            'background' => $background,
             'muted' => (bool) $data['settings']['muted'],
             'audio' => $audio,
         ]])->save();

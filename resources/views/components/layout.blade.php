@@ -1,6 +1,12 @@
 @props(['title' => null, 'bodyClass' => ''])
 @php
-    $backgrounds = config('qwarterz.backgrounds');
+    $backgrounds = \App\Support\Backgrounds::all();
+    $musicTrack = \App\Support\Content::get('music_track');
+    $pageContent = [
+        'affirmations' => \App\Support\Content::get('affirmations'),
+        'failureMessages' => \App\Support\Content::get('failure_messages'),
+        'musicUrl' => $musicTrack ? Storage::disk('public')->url($musicTrack['path']) : null,
+    ];
     $me = auth()->user();
     $realtime = $me ? \App\Support\Realtime::clientConfig() : null;
     if ($realtime) {
@@ -31,18 +37,19 @@
     <script>
         // Settings shared with the page scripts, plus the space background chosen before first paint.
         window.QZ = {
-            backgrounds: @json(array_keys($backgrounds)),
-            backgroundUrl: @json(asset('images/backgrounds')),
+            backgrounds: @json(array_map(fn ($b) => $b['url'], $backgrounds)),
             serverSettings: @json(auth()->user()?->settings),
             settingsUrl: @json(auth()->check() ? route('settings.update') : null),
             realtime: @json($realtime),
+            // editable in Admin → Content
+            content: @json($pageContent),
         };
         (function () {
             var s = window.QZ.serverSettings || {};
             try { s = Object.assign({}, JSON.parse(localStorage.getItem('qz.settings') || '{}'), s); } catch (e) {}
-            var keys = window.QZ.backgrounds;
+            var urls = window.QZ.backgrounds, keys = Object.keys(urls);
             var bg = keys.indexOf(s.background) >= 0 ? s.background : keys[Math.floor(Math.random() * keys.length)];
-            document.documentElement.style.setProperty('--qz-bg', 'url("' + window.QZ.backgroundUrl + '/' + bg + '.jpg")');
+            document.documentElement.style.setProperty('--qz-bg', 'url("' + urls[bg] + '")');
             document.documentElement.dataset.bg = bg;
         })();
     </script>

@@ -1,5 +1,6 @@
 // One conversation: show the thread, send messages, and add new ones live (event qz:dm from live.js).
 
+import { reportButton } from '../ui/report.js';
 import { postJson, toast } from '../ui/toast.js';
 
 const root = document.querySelector('[data-qz-thread]');
@@ -15,6 +16,7 @@ if (root) {
         line.className = `qz-chat-line${m.senderId === me ? ' is-mine' : ''}`;
         line.dataset.id = m.id;
         line.textContent = m.body;
+        if (m.senderId !== me) line.append(reportButton(m.id));
         box.append(line);
         box.scrollTop = box.scrollHeight;
     };

@@ -18,7 +18,7 @@
     </div>
 
     @isset($operations)
-        <div class="grid gap-3 sm:grid-cols-3">
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
             @foreach ($operations as $item)
                 <a href="{{ $item['url'] }}" class="qz-panel px-4 py-3 transition hover:border-white/30">
                     <p class="qz-stat-label">{{ $item['label'] }}</p>

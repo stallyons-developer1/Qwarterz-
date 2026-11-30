@@ -494,6 +494,21 @@
         background: rgba(120, 170, 255, 0.22);
     }
 
+    .qz-chat-report {
+        display: block;
+        margin-top: 2px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #a9b3d6;
+        opacity: 0.55;
+        text-decoration: underline;
+    }
+
+    .qz-chat-report:hover,
+    .qz-chat-report:focus-visible {
+        opacity: 1;
+    }
+
     .qz-chat-line small {
         display: block;
         margin-bottom: 2px;

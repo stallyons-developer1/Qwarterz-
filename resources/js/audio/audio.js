@@ -6,7 +6,7 @@
 // the player's first tap/click, so everything starts from unlock().
 
 import { getSettings } from '../settings.js';
-import { AFFIRMATIONS } from './affirmations.js';
+import { affirmations } from './affirmations.js';
 
 const midiToHz = (note) => 440 * 2 ** ((note - 69) / 12);
 
@@ -233,6 +233,11 @@ class AudioEngine {
 
     startMusic() {
         if (this.music || !this.ctx) return;
+        const track = window.QZ?.content?.musicUrl;
+        if (track) {
+            this.startTrack(track);
+            return;
+        }
         const ctx = this.ctx;
         const out = ctx.createGain();
         out.gain.setValueAtTime(0, ctx.currentTime);
@@ -256,8 +261,36 @@ class AudioEngine {
         this.scheduleMusic();
     }
 
+    /** A music file uploaded in Admin → Content, looped, through the same music volume as the generated music. */
+    startTrack(url) {
+        const ctx = this.ctx;
+        const element = new Audio(url);
+        element.loop = true;
+        const source = ctx.createMediaElementSource(element);
+        const out = ctx.createGain();
+        out.gain.setValueAtTime(0, ctx.currentTime);
+        out.gain.linearRampToValueAtTime(1, ctx.currentTime + 3);
+        source.connect(out);
+        this.send(out, 'music', 0.1);
+        element.play().catch(() => {});
+        this.music = { out, element };
+    }
+
     stopMusic() {
         if (!this.music) return;
+        if (this.music.element) {
+            const { out, element } = this.music;
+            const t = this.ctx.currentTime;
+            out.gain.cancelScheduledValues(t);
+            out.gain.setValueAtTime(out.gain.value, t);
+            out.gain.linearRampToValueAtTime(0, t + 1.5);
+            setTimeout(() => {
+                element.pause();
+                out.disconnect();
+            }, 1800);
+            this.music = null;
+            return;
+        }
         const { out, lfo, timer } = this.music;
         clearInterval(timer);
         const t = this.ctx.currentTime;
@@ -350,7 +383,7 @@ class AudioEngine {
     }
 
     nextAffirmation() {
-        if (!this.bag.length) this.bag = [...AFFIRMATIONS].sort(() => Math.random() - 0.5);
+        if (!this.bag.length) this.bag = [...affirmations()].sort(() => Math.random() - 0.5);
         return this.bag.pop();
     }
 

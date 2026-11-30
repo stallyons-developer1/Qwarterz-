@@ -69,11 +69,12 @@ export function updateSettings(change) {
     }
 }
 
-/** Shows a space background: a key from window.QZ.backgrounds, or "random". */
+/** Shows a space background: a key from window.QZ.backgrounds (key → image URL), or "random". */
 export function applyBackground(choice) {
-    const keys = window.QZ?.backgrounds ?? [];
+    const urls = window.QZ?.backgrounds ?? {};
+    const keys = Object.keys(urls);
     if (!keys.length) return;
     const key = keys.includes(choice) ? choice : keys[Math.floor(Math.random() * keys.length)];
-    document.documentElement.style.setProperty('--qz-bg', `url("${window.QZ.backgroundUrl}/${key}.jpg")`);
+    document.documentElement.style.setProperty('--qz-bg', `url("${urls[key]}")`);
     document.documentElement.dataset.bg = key;
 }

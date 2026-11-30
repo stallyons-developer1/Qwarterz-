@@ -7,7 +7,7 @@
 |
 | Words (and their simple variants like "f*ck", "sh1t") are masked in chat and messages.
 | Matching ignores case and catches common letter swaps (@=a, 0=o, 1=i, 3=e, $=s ...).
-| The admin panel (M13) will let the client edit this list.
+| These are the defaults: the admin can edit the list in Admin → Content.
 |
 */
 

@@ -11,7 +11,7 @@ final class Profanity
 
     public static function clean(string $text): string
     {
-        $words = array_flip(array_map('strtolower', config('profanity.words', [])));
+        $words = array_flip(array_map('strtolower', (array) Content::get('profanity_words')));
 
         // Each "token" is a run of letters, digits and the swap symbols, e.g. "sh1t" or "f*ck".
         return (string) preg_replace_callback('/[\p{L}\p{N}@$!*._-]+/u', function (array $m) use ($words) {

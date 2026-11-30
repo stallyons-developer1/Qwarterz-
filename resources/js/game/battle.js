@@ -2,6 +2,7 @@
 // countdown, time cap and results. The board itself is the Solo PlayController with hooks.
 
 import { audio } from '../audio/audio.js';
+import { reportButton } from '../ui/report.js';
 import { getJson, postJson, toast } from '../ui/toast.js';
 import { PlayController } from './play.js';
 
@@ -323,6 +324,7 @@ function BattlePage(root) {
         const who = document.createElement('small');
         who.textContent = m.senderId === me ? 'You' : m.senderName;
         line.append(who, document.createTextNode(m.body));
+        if (m.senderId !== me) line.append(reportButton(m.id));
         chatBox.append(line);
         chatBox.scrollTop = chatBox.scrollHeight;
     }

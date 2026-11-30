@@ -119,8 +119,10 @@ class AccountTest extends TestCase
         // the page hands them to the scripts
         $this->actingAs($user)->get('/')->assertSee('"background":"helix"', false);
 
+        // an unknown (or since hidden) background falls back to random
         $settings['background'] = 'not-a-background';
-        $this->actingAs($user)->putJson('/settings', ['settings' => $settings])->assertUnprocessable();
+        $this->actingAs($user)->putJson('/settings', ['settings' => $settings])->assertOk();
+        $this->assertSame('random', $user->refresh()->settings['background']);
     }
 
     public function test_guests_cannot_save_settings(): void

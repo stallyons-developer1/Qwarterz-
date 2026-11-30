@@ -28,10 +28,10 @@
             <button type="button" class="qz-bg-choice is-random" data-qz-bg="random" role="radio">
                 <span>Random</span>
             </button>
-            @foreach ($backgrounds as $key => $label)
-                <button type="button" class="qz-bg-choice" data-qz-bg="{{ $key }}" role="radio" title="{{ $label }}"
-                        style="background-image: url('{{ asset('images/backgrounds/'.$key.'-thumb.jpg') }}')">
-                    <span class="sr-only">{{ $label }}</span>
+            @foreach ($backgrounds as $key => $background)
+                <button type="button" class="qz-bg-choice" data-qz-bg="{{ $key }}" role="radio" title="{{ $background['name'] }}"
+                        style="background-image: url('{{ $background['thumb'] }}')">
+                    <span class="sr-only">{{ $background['name'] }}</span>
                 </button>
             @endforeach
         </div>

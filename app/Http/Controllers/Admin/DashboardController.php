@@ -8,6 +8,7 @@ use App\Models\Battle;
 use App\Models\Contest;
 use App\Models\ContestEntry;
 use App\Models\Message;
+use App\Models\Report;
 use App\Models\SoloGame;
 use App\Models\User;
 use Illuminate\View\View;
@@ -40,6 +41,8 @@ class DashboardController extends Controller
                 'Messages today' => Message::where('created_at', '>=', $today)->count(),
             ],
             'operations' => [
+                ['label' => 'Open chat reports', 'url' => route('admin.reports.index'),
+                    'value' => Report::where('status', Report::OPEN)->count()],
                 ['label' => 'Ads waiting for review', 'url' => route('admin.ads.index'),
                     'value' => Ad::where('status', Ad::PENDING)->count()],
                 ['label' => 'Contests open or playing', 'url' => route('admin.contests.index'),

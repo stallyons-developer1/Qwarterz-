@@ -11,6 +11,7 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\PlayController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RankingController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SoloGameController;
 use Illuminate\Support\Facades\Route;
@@ -109,6 +110,12 @@ Route::middleware(['auth', 'feature:messaging'])->group(function () {
     Route::post('/messages/{user}', [MessageController::class, 'store'])->middleware('throttle:30,1')->name('messages.store');
 });
 
+// Report a chat line or direct message to the Qwarterz team
+Route::post('/messages/{message}/report', [ReportController::class, 'store'])
+    ->middleware(['auth', 'throttle:20,1'])
+    ->whereNumber('message')
+    ->name('messages.report');
+
 // Admin area (php artisan admin:make email) — hidden from everyone else
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
@@ -128,4 +135,18 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/ads/{ad}/approve', [Admin\AdController::class, 'approve'])->name('ads.approve');
     Route::post('/ads/{ad}/reject', [Admin\AdController::class, 'reject'])->name('ads.reject');
     Route::post('/ads/{ad}/pause', [Admin\AdController::class, 'pause'])->name('ads.pause');
+
+    Route::get('/reports', [Admin\ReportController::class, 'index'])->name('reports.index');
+    Route::post('/reports/{report}/delete-message', [Admin\ReportController::class, 'deleteMessage'])->name('reports.delete-message');
+    Route::post('/reports/{report}/ban', [Admin\ReportController::class, 'banSender'])->name('reports.ban');
+    Route::post('/reports/{report}/dismiss', [Admin\ReportController::class, 'dismiss'])->name('reports.dismiss');
+
+    Route::get('/content', [Admin\ContentController::class, 'index'])->name('content.index');
+    Route::put('/content/lists/{key}', [Admin\ContentController::class, 'updateList'])->name('content.lists.update');
+    Route::delete('/content/lists/{key}', [Admin\ContentController::class, 'resetList'])->name('content.lists.reset');
+    Route::post('/content/backgrounds', [Admin\ContentController::class, 'storeBackground'])->name('content.backgrounds.store');
+    Route::post('/content/backgrounds/{key}/toggle', [Admin\ContentController::class, 'toggleBackground'])->name('content.backgrounds.toggle');
+    Route::delete('/content/backgrounds/{key}', [Admin\ContentController::class, 'destroyBackground'])->name('content.backgrounds.destroy');
+    Route::post('/content/music', [Admin\ContentController::class, 'storeMusic'])->name('content.music.store');
+    Route::delete('/content/music', [Admin\ContentController::class, 'destroyMusic'])->name('content.music.destroy');
 });
