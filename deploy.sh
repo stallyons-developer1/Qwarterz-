@@ -209,7 +209,11 @@ main() {
 
     step "Rebuilding Laravel caches"
     artisan optimize:clear
-    artisan optimize
+    # Not `artisan optimize`: with cached routes, Laravel 12 answers 405 on the home page when the
+    # app runs in a sub-folder (/qwarterz/public/). Config, events and views are cached; routes aren't.
+    artisan config:cache
+    artisan event:cache
+    artisan view:cache
 
     if [ "$need_npm" = 1 ]; then
         step "npm ci"
