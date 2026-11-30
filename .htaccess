@@ -1,0 +1,19 @@
+# On hosts where the web root is this project folder (not public/), only public/
+# may be reachable from a browser. .env, composer files, storage, the spec, etc.
+# must never be served. public/ has its own .htaccess for Laravel's front controller.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Opening the project folder itself goes to the site in public/.
+    RewriteRule ^$ %{REQUEST_URI}public/ [R=301,L]
+
+    # Everything outside public/ is forbidden.
+    RewriteRule ^(?!public(?:/|$)) - [F,L]
+</IfModule>
+
+# Without mod_rewrite, at least hide dotfiles (.env) and project files.
+<IfModule !mod_rewrite.c>
+    <FilesMatch "^(\..*|composer\..*|package.*\.json|artisan|phpunit\.xml|vite\.config\.js|README\.md|.*\.docx|.*\.md|.*\.sh|.*\.log)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

@@ -6,6 +6,7 @@ use App\Game\Level;
 use App\Models\Battle;
 use App\Models\BattlePlayer;
 use App\Support\Edition;
+use App\Support\Path;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -75,8 +76,8 @@ class LobbyController extends Controller
             ->get()
             ->map(fn (Battle $b) => [
                 'id' => $b->id,
-                'url' => route('battles.show', $b, false),
-                'joinUrl' => route('battles.join', $b, false),
+                'url' => Path::route('battles.show', $b),
+                'joinUrl' => Path::route('battles.join', $b),
                 'level' => $b->level->label(),
                 'host' => $b->host->name,
                 'players' => $b->players->count(),

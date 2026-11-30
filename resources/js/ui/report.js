@@ -13,7 +13,7 @@ export function reportButton(messageId) {
         if (reason === null) return;
         button.disabled = true;
         try {
-            const data = await postJson(`/messages/${messageId}/report`, { reason: reason.trim() || null });
+            const data = await postJson(`${window.QZ?.base ?? ''}/messages/${messageId}/report`, { reason: reason.trim() || null });
             button.textContent = 'Reported';
             toast(data.message);
         } catch (error) {

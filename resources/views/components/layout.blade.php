@@ -37,6 +37,7 @@
     <script>
         // Settings shared with the page scripts, plus the space background chosen before first paint.
         window.QZ = {
+            base: @json(request()->getBaseUrl()), // folder the site runs in ("" or e.g. "/qwarterz/public")
             backgrounds: @json(array_map(fn ($b) => $b['url'], $backgrounds)),
             serverSettings: @json(auth()->user()?->settings),
             settingsUrl: @json(auth()->check() ? route('settings.update') : null),

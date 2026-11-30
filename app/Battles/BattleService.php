@@ -12,6 +12,7 @@ use App\Models\BattlePlayer;
 use App\Models\User;
 use App\Rankings\Rating;
 use App\Support\Edition;
+use App\Support\Path;
 use App\Support\Realtime;
 use Illuminate\Support\Facades\DB;
 
@@ -255,9 +256,9 @@ class BattleService
             'level' => $battle->level->value,
             'levelName' => $battle->level->label(),
             'host' => $host->presenceInfo(),
-            'url' => route('battles.show', $battle, false),
-            'acceptUrl' => route('battles.accept', $battle, false),
-            'declineUrl' => route('battles.decline', $battle, false),
+            'url' => Path::route('battles.show', $battle),
+            'acceptUrl' => Path::route('battles.accept', $battle),
+            'declineUrl' => Path::route('battles.decline', $battle),
             'expiresAt' => $battle->created_at->addSeconds(config('qwarterz.battles.challenge_seconds'))->getTimestampMs(),
         ];
     }

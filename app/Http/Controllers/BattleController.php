@@ -13,6 +13,7 @@ use App\Models\BattlePlayer;
 use App\Models\Message;
 use App\Models\User;
 use App\Support\Edition;
+use App\Support\Path;
 use App\Support\Profanity;
 use App\Support\Realtime;
 use Illuminate\Http\JsonResponse;
@@ -41,8 +42,8 @@ class BattleController extends Controller
 
             return response()->json([
                 'battleId' => $battle->id,
-                'url' => route('battles.show', $battle, false),
-                'cancelUrl' => route('battles.cancel', $battle, false),
+                'url' => Path::route('battles.show', $battle),
+                'cancelUrl' => Path::route('battles.cancel', $battle),
                 'expiresAt' => $this->battles->challengePayload($battle, $request->user())['expiresAt'],
             ], 201);
         });
@@ -56,7 +57,7 @@ class BattleController extends Controller
         return $this->attempt(function () use ($request, $battle) {
             $battle = $this->battles->accept($battle, $request->user());
 
-            return response()->json(['url' => route('battles.show', $battle, false)]);
+            return response()->json(['url' => Path::route('battles.show', $battle)]);
         });
     }
 
@@ -169,7 +170,7 @@ class BattleController extends Controller
 
         $battle = $this->battles->createGroup($request->user(), Level::from($data['level']), $data['max_players']);
 
-        return response()->json(['url' => route('battles.show', $battle, false)], 201);
+        return response()->json(['url' => Path::route('battles.show', $battle)], 201);
     }
 
     public function join(Request $request, Battle $battle): JsonResponse
@@ -179,7 +180,7 @@ class BattleController extends Controller
         return $this->attempt(function () use ($request, $battle) {
             $this->battles->join($battle, $request->user());
 
-            return response()->json(['url' => route('battles.show', $battle, false)]);
+            return response()->json(['url' => Path::route('battles.show', $battle)]);
         });
     }
 
@@ -188,7 +189,7 @@ class BattleController extends Controller
         return $this->attempt(function () use ($request, $battle) {
             $this->battles->leave($battle, $request->user());
 
-            return response()->json(['url' => route('group', [], false)]);
+            return response()->json(['url' => Path::route('group', [])]);
         });
     }
 

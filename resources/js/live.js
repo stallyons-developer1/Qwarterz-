@@ -16,7 +16,7 @@ const options = {
     key: cfg.key,
     cluster: cfg.cluster,
     forceTLS: cfg.tls,
-    authEndpoint: '/broadcasting/auth',
+    authEndpoint: `${window.QZ.base ?? ''}/broadcasting/auth`,
     auth: { headers: { 'X-CSRF-TOKEN': csrfToken() } },
 };
 if (cfg.host) {
@@ -132,7 +132,7 @@ echo.private(`user.${cfg.userId}`)
     .listen('.message', (message) => {
         window.dispatchEvent(new CustomEvent('qz:dm', { detail: message }));
         if (!document.querySelector(`[data-qz-thread="${message.senderId}"]`)) {
-            toast(`New message from ${message.senderName}`, { href: `/messages/${message.senderId}` });
+            toast(`New message from ${message.senderName}`, { href: `${window.QZ.base ?? ''}/messages/${message.senderId}` });
             audio.sfx('select');
         }
     });
