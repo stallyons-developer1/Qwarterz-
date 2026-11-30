@@ -25,3 +25,8 @@ Thumbs.db
 
 # Private shared folder (spec, notes, feedback) - never commit
 /feedback
+
+# Personal Claude Code tooling (hooks, prompt counter, local settings)
+/.claude/settings.local.json
+/.claude/hooks/
+/.claude/state/

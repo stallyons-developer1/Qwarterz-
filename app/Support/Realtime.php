@@ -34,12 +34,13 @@ final class Realtime
         }
 
         $options = config('broadcasting.connections.pusher.options');
+        $host = (string) ($options['host'] ?? '');
 
         return [
             'key' => config('broadcasting.connections.pusher.key'),
             'cluster' => $options['cluster'] ?? 'mt1',
-            // custom host only for a self-hosted Pusher-compatible server (local dev)
-            'host' => env('PUSHER_HOST') ?: null,
+            // a custom host only for a self-hosted Pusher-compatible server (local dev); null = pusher.com
+            'host' => $host !== '' && ! str_ends_with($host, 'pusher.com') ? $host : null,
             'port' => (int) ($options['port'] ?? 443),
             'tls' => ($options['scheme'] ?? 'https') === 'https',
         ];
