@@ -28,8 +28,8 @@
         $modes[] = [
             'name' => 'Dash Contests',
             'text' => '3-game stretches on any level. $25 entry · 1st $100 · 2nd $50 · 3rd $50.',
-            'href' => null,
-            'badges' => [['Contest', 'is-paid'], ['Coming soon', 'is-soon']],
+            'href' => route('contests.index'),
+            'badges' => [['Contest', 'is-paid']],
         ];
     }
 @endphp

@@ -101,4 +101,21 @@ return [
         'group_max_players' => 21,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Dash Contests (Qwarterz.com only) — defaults for new contests (Q9)
+    |--------------------------------------------------------------------------
+    |
+    | Amounts are in cents (USD). The admin can change them per contest.
+    |
+    */
+
+    'contests' => [
+        'entry_fee' => 2500,
+        'prizes' => [10000, 5000, 5000],  // 1st, 2nd, 3rd
+        'min_players' => 10,              // fewer paid entries at the start → cancelled and refunded
+        'games' => 3,                     // boards per contest, played one after another
+        'submit_grace_seconds' => 30,     // results sent just after the window closes still count
+    ],
+
 ];

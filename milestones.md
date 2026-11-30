@@ -159,11 +159,11 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** rankings update automatically from checked games and show only subscribed players.
 
 ## M10 — Dash Contests
-- [ ] Contest: a 3-game stretch, any level; the admin creates contests
-- [ ] $25 entry fee paid through Stripe; the contest starts only with **10 or more players**, otherwise entries are refunded automatically
-- [ ] Winner rule: first to finish / points / lowest time across the 3 games **(Q9)**
-- [ ] Prizes: 1st $100, 2nd $50, 3rd $50; payouts handled by the admin **(Q9)**
-- [ ] Contest rules page and contest history
+- [x] Contest: a 3-game stretch, any level; the admin creates contests
+- [x] $25 entry fee paid through Stripe; the contest starts only with **10 or more players**, otherwise entries are refunded automatically
+- [x] Winner rule: first to finish / points / lowest time across the 3 games **(Q9)**
+- [x] Prizes: 1st $100, 2nd $50, 3rd $50; payouts handled by the admin **(Q9)**
+- [x] Contest rules page and contest history
 
 **Done when:** a test contest runs from entry payment through 3 games and results to winners recorded for payout.
 

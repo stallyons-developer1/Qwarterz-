@@ -114,9 +114,23 @@ document.addEventListener('click', (e) => {
     });
 });
 
+// Times from the server (UTC) shown in the player's own time zone: <time data-qz-local-time datetime="...">.
+function initLocalTimes() {
+    const format = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    document.querySelectorAll('time[data-qz-local-time]').forEach((el) => {
+        const date = new Date(el.getAttribute('datetime'));
+        if (!Number.isNaN(date.getTime())) el.textContent = format.format(date);
+    });
+    // Admin forms: tell the server which time zone typed dates are in.
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    document.querySelectorAll('input[data-qz-timezone]').forEach((input) => (input.value = zone));
+    document.querySelectorAll('[data-qz-timezone-label]').forEach((el) => (el.textContent = zone));
+}
+
 initMuteButton();
 initSettingsDialog();
 initModeSounds();
+initLocalTimes();
 
 // Realtime (Pusher) only for logged-in players; loaded as its own chunk.
 if (window.QZ?.realtime) import('./live.js');

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Contests\ContestPayments;
+use App\Contests\StripeContestPayments;
 use App\Models\User;
 use App\Support\Edition;
 use Illuminate\Support\Facades\Gate;
@@ -18,6 +20,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(Edition::class, fn ($app) => Edition::detect(
             $app->bound('request') ? $app['request'] : null
         ));
+
+        $this->app->bind(ContestPayments::class, StripeContestPayments::class);
     }
 
     /**

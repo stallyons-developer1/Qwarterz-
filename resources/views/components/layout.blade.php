@@ -92,6 +92,7 @@
                             @endif
                             @if ($edition->hasPaidFeatures())
                                 <a href="{{ route('rankings') }}">Rankings</a>
+                                <a href="{{ route('contests.index') }}">Dash Contests</a>
                                 <a href="{{ route('billing') }}">Plans &amp; billing</a>
                             @endif
                             @if ($me->is_admin)

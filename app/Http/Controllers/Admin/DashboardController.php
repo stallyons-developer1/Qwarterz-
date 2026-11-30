@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Battle;
+use App\Models\Contest;
+use App\Models\ContestEntry;
 use App\Models\Message;
 use App\Models\SoloGame;
 use App\Models\User;
@@ -35,6 +37,12 @@ class DashboardController extends Controller
                 'Solo games today' => SoloGame::where('created_at', '>=', $today)->count(),
                 'Battles today' => Battle::where('created_at', '>=', $today)->count(),
                 'Messages today' => Message::where('created_at', '>=', $today)->count(),
+            ],
+            'operations' => [
+                ['label' => 'Contests open or playing', 'url' => route('admin.contests.index'),
+                    'value' => Contest::whereIn('status', [Contest::OPEN, Contest::RUNNING])->count()],
+                ['label' => 'Contest prizes to pay', 'url' => route('admin.contests.index'),
+                    'value' => ContestEntry::where('payout_status', ContestEntry::PAYOUT_PENDING)->count()],
             ],
             'plans' => $plans,
             'monthly' => $plans->sum(fn (array $p) => $p['paid'] * $p['amount']),

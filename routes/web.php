@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\BattleController;
 use App\Http\Controllers\BillingController;
+use App\Http\Controllers\ContestController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\LobbyController;
 use App\Http\Controllers\MessageController;
@@ -29,6 +30,19 @@ Route::middleware('paid-edition')->group(function () {
             ->name('billing.checkout');
         Route::get('/billing', [BillingController::class, 'show'])->name('billing');
         Route::get('/billing/portal', [BillingController::class, 'portal'])->name('billing.portal');
+    });
+
+    // Dash Contests: anyone can look; entering and playing needs a verified account
+    Route::get('/contests', [ContestController::class, 'index'])->name('contests.index');
+    Route::get('/contests/rules', [ContestController::class, 'rules'])->name('contests.rules');
+    Route::get('/contests/{contest}', [ContestController::class, 'show'])->whereNumber('contest')->name('contests.show');
+
+    Route::middleware(['auth', 'verified'])->prefix('contests/{contest}')->whereNumber('contest')->name('contests.')->group(function () {
+        Route::post('/enter', [ContestController::class, 'enter'])->middleware('throttle:10,1')->name('enter');
+        Route::get('/paid', [ContestController::class, 'paid'])->name('paid');
+        Route::get('/games/{number}', [ContestController::class, 'play'])->whereNumber('number')->name('play');
+        Route::post('/games/{number}/start', [ContestController::class, 'start'])->whereNumber('number')->middleware('throttle:30,1')->name('games.start');
+        Route::post('/games/{number}/result', [ContestController::class, 'result'])->whereNumber('number')->middleware('throttle:30,1')->name('games.result');
     });
 });
 
@@ -90,4 +104,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/users/{user}', [Admin\UserController::class, 'show'])->name('users.show');
     Route::post('/users/{user}/ban', [Admin\UserController::class, 'ban'])->name('users.ban');
     Route::post('/users/{user}/unban', [Admin\UserController::class, 'unban'])->name('users.unban');
+
+    Route::get('/contests', [Admin\ContestController::class, 'index'])->name('contests.index');
+    Route::get('/contests/create', [Admin\ContestController::class, 'create'])->name('contests.create');
+    Route::post('/contests', [Admin\ContestController::class, 'store'])->name('contests.store');
+    Route::get('/contests/{contest}', [Admin\ContestController::class, 'show'])->whereNumber('contest')->name('contests.show');
+    Route::post('/contests/{contest}/cancel', [Admin\ContestController::class, 'cancel'])->whereNumber('contest')->name('contests.cancel');
+    Route::post('/contest-entries/{entry}/payout', [Admin\ContestController::class, 'payout'])->name('contests.payout');
 });

@@ -656,8 +656,8 @@ export class PlayController {
     }
 }
 
-// Solo page: start automatically. Battle pages create their own controller (battle.js).
-const root = document.querySelector('[data-qz-play]:not([data-qz-battle])');
+// Solo page: start automatically. Battle and contest pages create their own controller.
+const root = document.querySelector('[data-qz-play]:not([data-qz-battle]):not([data-qz-contest])');
 if (root) {
     const config = JSON.parse(document.getElementById('qz-config').textContent);
     window.qwarterz = new PlayController(root, config);

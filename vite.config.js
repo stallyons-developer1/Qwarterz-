@@ -10,6 +10,7 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/js/game/play.js',
                 'resources/js/game/battle.js',
+                'resources/js/game/contest.js',
                 'resources/js/pages/home.js',
                 'resources/js/pages/group.js',
                 'resources/js/pages/lobby.js',
