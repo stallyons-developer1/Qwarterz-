@@ -31,5 +31,7 @@
                 </a>
             @endforeach
         </div>
+
+        <x-ad-slot />
     </section>
 </x-layout>

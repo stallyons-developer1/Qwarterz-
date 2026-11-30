@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Game\Level;
+use App\Models\Ad;
 use App\Models\SoloGame;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -24,6 +25,8 @@ class PlayController extends Controller
             'level' => $level->value,
             'seed' => $seed,
             'loggedIn' => false,
+            // result screens load one ad when they open (Qwarterz.com, not for No Ads subscribers)
+            'adUrl' => Ad::showTo($request->user()) ? route('ads.slot') : null,
         ];
 
         if ($user = $request->user()) {

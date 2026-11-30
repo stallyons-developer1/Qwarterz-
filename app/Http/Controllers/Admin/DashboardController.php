@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Ad;
 use App\Models\Battle;
 use App\Models\Contest;
 use App\Models\ContestEntry;
@@ -39,6 +40,8 @@ class DashboardController extends Controller
                 'Messages today' => Message::where('created_at', '>=', $today)->count(),
             ],
             'operations' => [
+                ['label' => 'Ads waiting for review', 'url' => route('admin.ads.index'),
+                    'value' => Ad::where('status', Ad::PENDING)->count()],
                 ['label' => 'Contests open or playing', 'url' => route('admin.contests.index'),
                     'value' => Contest::whereIn('status', [Contest::OPEN, Contest::RUNNING])->count()],
                 ['label' => 'Contest prizes to pay', 'url' => route('admin.contests.index'),

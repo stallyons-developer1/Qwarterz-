@@ -82,6 +82,7 @@
                     </p>
                 </aside>
             </div>
+            <x-ad-slot class="mt-5" />
         </div>
     </section>
 </x-layout>

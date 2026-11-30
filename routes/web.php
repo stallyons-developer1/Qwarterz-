@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdController;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\BattleController;
 use App\Http\Controllers\BillingController;
@@ -30,6 +31,17 @@ Route::middleware('paid-edition')->group(function () {
             ->name('billing.checkout');
         Route::get('/billing', [BillingController::class, 'show'])->name('billing');
         Route::get('/billing/portal', [BillingController::class, 'portal'])->name('billing.portal');
+    });
+
+    // Ads: shown to everyone without the No Ads plan; uploaded by Advertiser-plan players
+    Route::get('/ads/slot', [AdController::class, 'slot'])->middleware('throttle:60,1')->name('ads.slot');
+    Route::get('/ads/{ad}/click', [AdController::class, 'click'])->whereNumber('ad')->middleware('throttle:60,1')->name('ads.click');
+    Route::middleware(['auth', 'verified', 'feature:upload_ads'])->group(function () {
+        Route::get('/ads', [AdController::class, 'index'])->name('ads.index');
+        Route::post('/ads', [AdController::class, 'store'])->middleware('throttle:10,1')->name('ads.store');
+        Route::post('/ads/{ad}/pause', [AdController::class, 'pause'])->name('ads.pause');
+        Route::post('/ads/{ad}/resume', [AdController::class, 'resume'])->name('ads.resume');
+        Route::delete('/ads/{ad}', [AdController::class, 'destroy'])->name('ads.destroy');
     });
 
     // Dash Contests: anyone can look; entering and playing needs a verified account
@@ -111,4 +123,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/contests/{contest}', [Admin\ContestController::class, 'show'])->whereNumber('contest')->name('contests.show');
     Route::post('/contests/{contest}/cancel', [Admin\ContestController::class, 'cancel'])->whereNumber('contest')->name('contests.cancel');
     Route::post('/contest-entries/{entry}/payout', [Admin\ContestController::class, 'payout'])->name('contests.payout');
+
+    Route::get('/ads', [Admin\AdController::class, 'index'])->name('ads.index');
+    Route::post('/ads/{ad}/approve', [Admin\AdController::class, 'approve'])->name('ads.approve');
+    Route::post('/ads/{ad}/reject', [Admin\AdController::class, 'reject'])->name('ads.reject');
+    Route::post('/ads/{ad}/pause', [Admin\AdController::class, 'pause'])->name('ads.pause');
 });

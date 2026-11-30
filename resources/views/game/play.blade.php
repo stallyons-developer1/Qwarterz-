@@ -95,6 +95,7 @@
                 <button type="button" class="qz-btn" data-qz-new-board>Play again</button>
                 <a href="{{ route('solo') }}" class="qz-btn-ghost" data-qz-leave>Change level</a>
             </div>
+            <aside class="qz-ad mt-5" data-qz-ad-slot aria-label="Advertisement" hidden></aside>
         </dialog>
 
         <dialog class="qz-dialog" data-qz-fail>
@@ -104,6 +105,7 @@
                 <button type="button" class="qz-btn-ghost" data-qz-new-board>New board</button>
                 <a href="{{ route('solo') }}" class="qz-btn-ghost" data-qz-leave>Change level</a>
             </div>
+            <aside class="qz-ad mt-5" data-qz-ad-slot aria-label="Advertisement" hidden></aside>
         </dialog>
     </div>
 </x-layout>

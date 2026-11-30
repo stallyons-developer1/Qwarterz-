@@ -168,10 +168,10 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 **Done when:** a test contest runs from entry payment through 3 games and results to winners recorded for payout.
 
 ## M11 — Ads
-- [ ] Advertiser ($11.99/mo) uploads an ad (image + link + title) **(Q17)**
-- [ ] Admin approves or rejects ads before they go live
-- [ ] Ad slots shown on Qwarterz.com only, hidden for **No Ads** subscribers and on Breeze
-- [ ] Basic impression and click counts for the advertiser
+- [x] Advertiser ($11.99/mo) uploads an ad (image + link + title) **(Q17)**
+- [x] Admin approves or rejects ads before they go live
+- [x] Ad slots shown on Qwarterz.com only, hidden for **No Ads** subscribers and on Breeze
+- [x] Basic impression and click counts for the advertiser
 
 **Done when:** an approved ad shows to regular players and never to No-Ads subscribers or on Breeze.
 
@@ -188,7 +188,7 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 Not described in the spec, but needed to run ads, contests and moderation.
 - [x] Admin role and a simple Blade admin area
 - [x] Users (view, ban), subscriptions (view)
-- [ ] Ads approval, Dash Contest management (create, results, mark payouts paid)
+- [x] Ads approval, Dash Contest management (create, results, mark payouts paid)
 - [ ] Content: affirmation phrases, failure messages, backgrounds, music, profanity word list
 - [ ] Chat reports and moderation
 

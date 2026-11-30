@@ -576,6 +576,7 @@ export class PlayController {
         record.hidden = true;
         this.hint('Board complete!');
         setTimeout(() => dialog.showModal(), 700);
+        this.loadAd(dialog);
 
         if (!this.config.loggedIn) {
             const previous = this.bestTime();
@@ -648,7 +649,29 @@ export class PlayController {
         const message = randomFailureMessage();
         dialog.querySelector('[data-qz-fail-message]').textContent = message;
         dialog.showModal();
+        this.loadAd(dialog);
         audio.say(message);
+    }
+
+    /** One banner ad in a result dialog (Solo, Qwarterz.com only); fetched when the dialog opens. */
+    async loadAd(dialog) {
+        const slot = dialog.querySelector('[data-qz-ad-slot]');
+        if (!slot || !this.config.adUrl || slot.dataset.loaded) return;
+        slot.dataset.loaded = '1';
+        try {
+            const response = await fetch(this.config.adUrl, { headers: { Accept: 'application/json' } });
+            if (response.status !== 200) return;
+            const ad = await response.json();
+            const label = Object.assign(document.createElement('span'), { className: 'qz-ad-label', textContent: 'Ad' });
+            const link = Object.assign(document.createElement('a'), { href: ad.url, target: '_blank', rel: 'noopener sponsored' });
+            const image = Object.assign(document.createElement('img'), { src: ad.image, alt: ad.title });
+            const title = Object.assign(document.createElement('span'), { className: 'qz-ad-title', textContent: ad.title });
+            link.append(image, title);
+            slot.replaceChildren(label, link);
+            slot.hidden = false;
+        } catch {
+            /* no ad this time */
+        }
     }
 
     hint(text) {

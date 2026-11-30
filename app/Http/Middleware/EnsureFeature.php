@@ -20,7 +20,8 @@ class EnsureFeature
             return $next($request);
         }
 
-        $message = 'This needs the Ranked plan.';
+        $plan = collect(config('qwarterz.plans'))->first(fn ($p) => in_array($feature, $p['features'], true));
+        $message = 'This needs the '.($plan['name'] ?? 'Ranked').' plan.';
         if ($request->expectsJson()) {
             return response()->json(['message' => $message], 403);
         }

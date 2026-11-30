@@ -93,6 +93,9 @@
                             @if ($edition->hasPaidFeatures())
                                 <a href="{{ route('rankings') }}">Rankings</a>
                                 <a href="{{ route('contests.index') }}">Dash Contests</a>
+                                @if ($me->canUse('upload_ads'))
+                                    <a href="{{ route('ads.index') }}">My ads</a>
+                                @endif
                                 <a href="{{ route('billing') }}">Plans &amp; billing</a>
                             @endif
                             @if ($me->is_admin)

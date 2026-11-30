@@ -522,4 +522,63 @@
             animation: none;
         }
     }
+
+    /* Banner ads (M11): home, Solo levels, Solo result dialogs */
+    .qz-ad {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        max-width: 728px;
+        margin-inline: auto;
+        padding: 10px;
+        border-radius: 16px;
+        border: 1px solid rgba(190, 205, 255, 0.14);
+        background: rgba(12, 16, 40, 0.62);
+    }
+
+    .qz-ad > a:not(.qz-ad-remove) {
+        display: block;
+        width: 100%;
+    }
+
+    .qz-ad img {
+        display: block;
+        width: 100%;
+        max-height: 180px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    .qz-ad-label {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 1;
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #0b0d1f;
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+    .qz-ad-title {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        color: #dfe5ff;
+    }
+
+    .qz-ad-remove {
+        font-size: 11px;
+        color: #a9b3d6;
+        text-decoration: underline;
+    }
 }

@@ -116,6 +116,14 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(ContestEntry::class);
     }
 
+    /**
+     * @return HasMany<Ad, $this>
+     */
+    public function ads(): HasMany
+    {
+        return $this->hasMany(Ad::class);
+    }
+
     public function countryName(): ?string
     {
         return Countries::name($this->country);

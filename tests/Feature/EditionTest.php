@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Support\Edition;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class EditionTest extends TestCase
 {
+    use RefreshDatabase; // pages look up an ad to show
+
     public function test_home_page_loads_as_qwarterz_by_default(): void
     {
         $this->get('/')

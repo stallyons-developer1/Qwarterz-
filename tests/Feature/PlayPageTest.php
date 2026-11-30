@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Game\Level;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PlayPageTest extends TestCase
 {
+    use RefreshDatabase; // pages look up an ad to show
+
     public function test_home_shows_the_modes(): void
     {
         $this->get('/')->assertOk()->assertSee('Spin to')->assertSee(route('solo'), false)->assertSee('Dash Contests');
