@@ -3,7 +3,6 @@
 @endpush
 
 @php
-    $paid = $edition->hasPaidFeatures();
     $modes = [
         [
             'name' => 'Solo',
@@ -12,26 +11,24 @@
             'badges' => [['Free', '']],
         ],
         [
-            'name' => $paid ? 'Multiplayer' : 'Multiplayer + Messaging',
+            'name' => 'Multiplayer',
             'text' => '2 players battle on the same board. See who is online, challenge them and chat.',
             'href' => route('multiplayer'),
-            'badges' => [$paid ? ['Ranked plan', 'is-paid'] : ['Free', '']],
+            'badges' => [['Ranked plan', 'is-paid']],
         ],
         [
             'name' => 'Group',
             'text' => '3 to 21 players on one board. Everyone is ranked from 1st to last.',
             'href' => route('group'),
-            'badges' => [$paid ? ['Ranked plan', 'is-paid'] : ['Free', '']],
+            'badges' => [['Ranked plan', 'is-paid']],
         ],
-    ];
-    if ($paid) {
-        $modes[] = [
+        [
             'name' => 'Dash Contests',
             'text' => '3-game stretches on any level. $25 entry · 1st $100 · 2nd $50 · 3rd $50.',
             'href' => route('contests.index'),
             'badges' => [['Contest', 'is-paid']],
-        ];
-    }
+        ],
+    ];
 @endphp
 
 <x-layout>
@@ -70,9 +67,7 @@
                             </div>
                         @endif
                     @endforeach
-                    @if ($paid)
-                        <a href="{{ route('rankings') }}" class="qz-link text-sm sm:col-span-2">See the national rankings →</a>
-                    @endif
+                    <a href="{{ route('rankings') }}" class="qz-link text-sm sm:col-span-2">See the national rankings →</a>
                 </div>
 
                 <aside class="flex items-center gap-3 lg:flex-col">

@@ -1,7 +1,7 @@
 {{-- Invite friends (Q12 default: the player's own SMS app, no SMS provider). --}}
 @php
     $link = route('register');
-    $text = "Come play {$edition->siteName()} with me, a calming color puzzle: {$link}";
+    $text = "Come play ".config('app.name')." with me, a calming color puzzle: {$link}";
 @endphp
 <dialog class="qz-dialog" data-qz-invite aria-labelledby="qz-invite-title">
     <h2 id="qz-invite-title" class="text-xl font-extrabold">Invite friends</h2>

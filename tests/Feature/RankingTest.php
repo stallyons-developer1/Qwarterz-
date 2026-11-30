@@ -37,7 +37,7 @@ class RankingTest extends TestCase
     private function finishedDuel(User $a, User $b, ?int $winnerId, bool $ranked = true, bool $bothVerified = true): Battle
     {
         $battle = Battle::create([
-            'mode' => Battle::DUEL, 'edition' => 'qwarterz', 'level' => Level::Beginner, 'seed' => 1,
+            'mode' => Battle::DUEL, 'level' => Level::Beginner, 'seed' => 1,
             'status' => Battle::FINISHED, 'host_id' => $a->id, 'max_players' => 2, 'ranked' => $ranked,
             'winner_id' => $winnerId, 'finished_at' => now(),
         ]);
@@ -147,7 +147,7 @@ class RankingTest extends TestCase
         $this->assertSame(1, Leaderboard::rankOf($slow, 'beginner', null));
     }
 
-    public function test_rankings_page_is_public_on_qwarterz_and_absent_on_breeze(): void
+    public function test_rankings_page_is_public(): void
     {
         $player = $this->ranked(['country' => 'PK', 'name' => 'Top Player']);
         $player->forceFill(['rating' => 1250, 'ranked_wins' => 2])->save();
@@ -156,9 +156,6 @@ class RankingTest extends TestCase
         $this->get('/rankings?scope=country&country=PK')->assertOk()->assertSee('Top Player');
         $this->get('/rankings?scope=country&country=US')->assertOk()->assertSee('Nobody is ranked here yet');
         $this->actingAs($player)->get('/rankings')->assertOk()->assertSee('Your rank: #1'); // own country by default
-
-        $this->useEdition('breeze');
-        $this->get('/rankings')->assertNotFound();
     }
 
     public function test_profile_shows_the_rank(): void

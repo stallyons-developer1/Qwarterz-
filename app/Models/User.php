@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Game\Level;
 use App\Support\Countries;
-use App\Support\Edition;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -131,15 +130,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
     /**
      * Whether the player may use a feature (multiplayer, group, messaging, ranking, no_ads, upload_ads).
-     * Breeze: multiplayer, group and messaging are free; nothing paid exists there.
-     * Qwarterz: unlocked by an active plan that includes the feature.
+     * Unlocked by an active plan that includes the feature.
      */
     public function canUse(string $feature): bool
     {
-        if (Edition::current()->isBreeze()) {
-            return in_array($feature, config('qwarterz.breeze_free_features'), true);
-        }
-
         foreach (config('qwarterz.plans') as $plan => $config) {
             if (in_array($feature, $config['features'], true) && $this->subscribed($plan)) {
                 return true;

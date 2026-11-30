@@ -118,7 +118,7 @@ class ContestTest extends TestCase
             ->assertSessionHasErrors('starts_at');
     }
 
-    public function test_contest_pages_are_public_hide_the_boards_and_exist_only_on_qwarterz(): void
+    public function test_contest_pages_are_public_and_hide_the_boards(): void
     {
         $contest = $this->contest();
 
@@ -129,10 +129,6 @@ class ContestTest extends TestCase
         }
         $this->get('/contests/rules')->assertOk()->assertSee('every entry fee is refunded in full');
         $this->get('/')->assertSee(route('contests.index'));
-
-        $this->useEdition('breeze');
-        $this->get('/contests')->assertNotFound();
-        $this->get("/contests/{$contest->id}")->assertNotFound();
     }
 
     public function test_entering_pays_on_stripe_and_is_confirmed_on_return(): void

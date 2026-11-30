@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Game\Level;
 use App\Models\Battle;
 use App\Models\BattlePlayer;
-use App\Support\Edition;
 use App\Support\Path;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -70,7 +69,6 @@ class LobbyController extends Controller
         return Battle::with(['host', 'players' => fn ($q) => $q->where('status', BattlePlayer::JOINED)])
             ->where('mode', Battle::GROUP)
             ->where('status', Battle::WAITING)
-            ->where('edition', Edition::current()->value)
             ->latest('id')
             ->limit(50)
             ->get()

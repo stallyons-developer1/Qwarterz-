@@ -3,7 +3,6 @@
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsureFeature;
 use App\Http\Middleware\LogoutBanned;
-use App\Http\Middleware\PaidEditionOnly;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -20,7 +19,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: ['stripe/*']);
 
         $middleware->alias([
-            'paid-edition' => PaidEditionOnly::class,
             'feature' => EnsureFeature::class,
             'admin' => EnsureAdmin::class,
         ]);

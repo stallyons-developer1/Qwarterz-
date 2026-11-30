@@ -11,7 +11,6 @@ use App\Models\Battle;
 use App\Models\BattlePlayer;
 use App\Models\User;
 use App\Rankings\Rating;
-use App\Support\Edition;
 use App\Support\Path;
 use App\Support\Realtime;
 use Illuminate\Support\Facades\DB;
@@ -49,13 +48,12 @@ class BattleService
         $battle = DB::transaction(function () use ($host, $opponent, $level) {
             $battle = Battle::create([
                 'mode' => Battle::DUEL,
-                'edition' => Edition::current()->value,
                 'level' => $level,
                 'seed' => random_int(1, 0xFFFFFFFF),
                 'status' => Battle::PENDING,
                 'host_id' => $host->id,
                 'max_players' => 2,
-                'ranked' => Edition::current()->hasPaidFeatures(),
+                'ranked' => true,
             ]);
             $battle->players()->create(['user_id' => $host->id, 'status' => BattlePlayer::JOINED]);
             $battle->players()->create(['user_id' => $opponent->id, 'status' => BattlePlayer::INVITED]);
@@ -81,7 +79,6 @@ class BattleService
         $battle = DB::transaction(function () use ($host, $level, $maxPlayers, $min, $max) {
             $battle = Battle::create([
                 'mode' => Battle::GROUP,
-                'edition' => Edition::current()->value,
                 'level' => $level,
                 'seed' => random_int(1, 0xFFFFFFFF),
                 'status' => Battle::WAITING,
@@ -105,9 +102,6 @@ class BattleService
             $battle = Battle::lockForUpdate()->findOrFail($battle->id);
             if ($battle->mode !== Battle::GROUP || $battle->status !== Battle::WAITING) {
                 throw new BattleError('This group has already started or closed.');
-            }
-            if ($battle->edition !== Edition::current()->value) {
-                throw new BattleError('This group is on another site.');
             }
             $player = $battle->players()->where('user_id', $user->id)->first();
             if ($player?->status === BattlePlayer::JOINED) {

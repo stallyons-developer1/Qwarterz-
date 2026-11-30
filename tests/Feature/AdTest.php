@@ -60,9 +60,6 @@ class AdTest extends TestCase
     {
         $this->actingAs(User::factory()->create())->get('/ads')->assertForbidden()->assertSee('part of the Advertiser plan');
         $this->actingAs($this->withPlan('advertiser'))->get('/ads')->assertOk()->assertSee('New ad');
-
-        $this->useEdition('breeze');
-        $this->actingAs($this->withPlan('advertiser'))->get('/ads')->assertNotFound();
     }
 
     public function test_an_uploaded_ad_is_resized_and_waits_for_review(): void
@@ -105,7 +102,7 @@ class AdTest extends TestCase
         $this->assertSame(3, $ad->refresh()->impressions);
     }
 
-    public function test_no_ads_subscribers_and_breeze_never_see_ads(): void
+    public function test_no_ads_subscribers_never_see_ads(): void
     {
         $this->liveAd();
 
@@ -117,11 +114,6 @@ class AdTest extends TestCase
 
         // a regular player does see it
         $this->actingAs(User::factory()->create())->get('/')->assertSee('Fresh Coffee');
-
-        $this->useEdition('breeze');
-        auth()->logout();
-        $this->get('/')->assertOk()->assertDontSee('Fresh Coffee');
-        $this->get('/solo')->assertDontSee('Fresh Coffee');
     }
 
     public function test_ads_stop_when_the_advertiser_plan_ends_or_the_advertiser_is_banned(): void

@@ -77,13 +77,6 @@ class DuelTest extends TestCase
         $this->actingAs($this->ranked())->get('/multiplayer')->assertOk()->assertSee('Online now');
     }
 
-    public function test_multiplayer_is_free_on_breeze(): void
-    {
-        config(['qwarterz.edition' => 'breeze']);
-
-        $this->actingAs(User::factory()->create())->get('/multiplayer')->assertOk();
-    }
-
     public function test_a_challenge_is_sent_and_accepted(): void
     {
         [$host, $opponent] = [$this->ranked(), $this->ranked()];

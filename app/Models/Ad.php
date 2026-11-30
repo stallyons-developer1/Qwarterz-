@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
-use App\Support\Edition;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * A banner ad (image + title + link) from an Advertiser-plan player. Shown on Qwarterz.com only,
- * after an admin approves it, while the advertiser still has the plan.
+ * A banner ad (image + title + link) from an Advertiser-plan player. Shown after an admin approves it, while the advertiser still has the plan.
  */
 class Ad extends Model
 {
@@ -54,10 +52,10 @@ class Ad extends Model
                 ->whereHas('subscriptions', fn ($q) => $q->where('type', 'advertiser')->active()));
     }
 
-    /** Whether ads should be shown to this viewer (guests included) on this site. */
+    /** Whether ads should be shown to this viewer (guests included): everyone without the No Ads plan. */
     public static function showTo(?User $viewer): bool
     {
-        return Edition::current()->hasPaidFeatures() && ! $viewer?->canUse('no_ads');
+        return ! $viewer?->canUse('no_ads');
     }
 
     /** A random ad for one slot; counts the impression. */

@@ -20,14 +20,6 @@ class BillingTest extends TestCase
             ->assertSee('Log in to subscribe');
     }
 
-    public function test_breeze_has_no_plans_or_billing(): void
-    {
-        config(['qwarterz.edition' => 'breeze']);
-
-        $this->get('/plans')->assertNotFound();
-        $this->actingAs(User::factory()->create())->get('/billing')->assertNotFound();
-    }
-
     public function test_checkout_needs_a_verified_email(): void
     {
         $user = User::factory()->unverified()->create();
@@ -76,18 +68,6 @@ class BillingTest extends TestCase
         $this->assertTrue($user->refresh()->canUse('no_ads'));
         $this->travel(2)->days();
         $this->assertFalse($user->refresh()->canUse('no_ads'));
-    }
-
-    public function test_breeze_features_are_free_but_ranking_is_not_there(): void
-    {
-        config(['qwarterz.edition' => 'breeze']);
-        $user = User::factory()->create();
-
-        $this->assertTrue($user->canUse('multiplayer'));
-        $this->assertTrue($user->canUse('group'));
-        $this->assertTrue($user->canUse('messaging'));
-        $this->assertFalse($user->canUse('ranking'));
-        $this->assertFalse($user->canUse('no_ads'));
     }
 
     public function test_stripe_webhooks_skip_csrf(): void

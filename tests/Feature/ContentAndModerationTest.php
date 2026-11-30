@@ -191,7 +191,7 @@ class ContentAndModerationTest extends TestCase
         $this->assertSame([$rude->id, 'you are terrible at this', 'rude', Report::OPEN], [$report->reported_user_id, $report->body, $report->reason, $report->status]);
 
         // game chat: anyone in that battle can report
-        $battle = Battle::create(['mode' => Battle::GROUP, 'edition' => 'qwarterz', 'level' => 'beginner', 'seed' => 1, 'status' => Battle::ACTIVE, 'host_id' => $rude->id, 'max_players' => 5]);
+        $battle = Battle::create(['mode' => Battle::GROUP, 'level' => 'beginner', 'seed' => 1, 'status' => Battle::ACTIVE, 'host_id' => $rude->id, 'max_players' => 5]);
         foreach ([$rude, $stranger] as $player) {
             $battle->players()->create(['user_id' => $player->id, 'status' => BattlePlayer::JOINED]);
         }

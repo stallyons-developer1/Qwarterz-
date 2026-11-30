@@ -1,5 +1,5 @@
 <x-admin title="Content" heading="Site content">
-    <p class="-mt-2 text-sm text-slate-300">Changes show on the site right away, on both Qwarterz.com and Breeze.</p>
+    <p class="-mt-2 text-sm text-slate-300">Changes show on the site right away.</p>
 
     {{-- Text lists --}}
     <div class="grid gap-5 lg:grid-cols-3">

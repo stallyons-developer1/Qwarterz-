@@ -21,8 +21,8 @@ Route::view('/solo', 'solo')->name('solo');
 
 Route::get('/play/{level}', PlayController::class)->name('play');
 
-// Plans + billing (Stripe via Cashier) — Qwarterz.com only
-Route::middleware('paid-edition')->group(function () {
+// Plans + billing (Stripe via Cashier), rankings, ads and Dash Contests
+Route::group([], function () {
     Route::get('/plans', [BillingController::class, 'plans'])->name('plans');
     Route::get('/rankings', [RankingController::class, 'index'])->name('rankings');
 
@@ -71,7 +71,7 @@ Route::middleware('auth')->group(function () {
         ->name('solo-games.abandon');
 });
 
-// Multiplayer (duels) — needs the Ranked plan on Qwarterz.com, free on Breeze
+// Multiplayer (duels) — needs the Ranked plan
 Route::middleware(['auth', 'feature:multiplayer'])->group(function () {
     Route::get('/multiplayer', [LobbyController::class, 'multiplayer'])->name('multiplayer');
     Route::post('/battles/duel', [BattleController::class, 'challenge'])
@@ -79,7 +79,7 @@ Route::middleware(['auth', 'feature:multiplayer'])->group(function () {
         ->name('battles.challenge');
 });
 
-// Group (3–21 players, same board) — needs the Ranked plan on Qwarterz.com, free on Breeze
+// Group (3–21 players, same board) — needs the Ranked plan
 Route::middleware(['auth', 'feature:group'])->group(function () {
     Route::get('/group', [LobbyController::class, 'group'])->name('group');
     Route::get('/group/rooms', [LobbyController::class, 'rooms'])->name('group.rooms');

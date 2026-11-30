@@ -15,13 +15,6 @@ class PlayPageTest extends TestCase
         $this->get('/')->assertOk()->assertSee('Spin to')->assertSee(route('solo'), false)->assertSee('Dash Contests');
     }
 
-    public function test_breeze_home_has_no_dash_contests(): void
-    {
-        config(['qwarterz.edition' => 'breeze']);
-
-        $this->get('/')->assertOk()->assertSee('Multiplayer + Messaging')->assertDontSee('Dash Contests');
-    }
-
     public function test_solo_page_lists_all_levels(): void
     {
         $response = $this->get('/solo')->assertOk();

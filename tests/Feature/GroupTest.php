@@ -70,16 +70,13 @@ class GroupTest extends TestCase
         return [$room->refresh(), ...$players];
     }
 
-    public function test_group_lobby_needs_the_plan_on_qwarterz_and_is_free_on_breeze(): void
+    public function test_group_lobby_needs_the_ranked_plan(): void
     {
         $this->actingAs(User::factory()->create())->get('/group')->assertForbidden();
         $this->actingAs($this->ranked())->get('/group')->assertOk()->assertSee('Open groups');
-
-        $this->useEdition('breeze');
-        $this->actingAs(User::factory()->create())->get('/group')->assertOk();
     }
 
-    public function test_a_room_is_created_and_listed_on_its_own_site_only(): void
+    public function test_a_room_is_created_and_listed(): void
     {
         $host = $this->ranked();
         $room = $this->createRoom($host, 21);
@@ -88,9 +85,6 @@ class GroupTest extends TestCase
         $this->assertSame(21, $room->max_players);
         $this->assertFalse($room->ranked);
         $this->actingAs($this->ranked())->getJson('/group/rooms')->assertJsonPath('0.id', $room->id)->assertJsonPath('0.players', 1);
-
-        $this->useEdition('breeze');
-        $this->actingAs(User::factory()->create())->getJson('/group/rooms')->assertExactJson([]);
     }
 
     public function test_room_size_must_be_3_to_21(): void

@@ -12,7 +12,6 @@
     if ($realtime) {
         $realtime += [
             'userId' => $me->id,
-            'edition' => $edition->value,
             'online' => $me->canUse('multiplayer') || $me->canUse('group'),
             'messaging' => $me->canUse('messaging'),
         ];
@@ -25,7 +24,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#05060f">
-    <title>{{ $title ? $title.' · '.$edition->siteName() : $edition->siteName() }}</title>
+    <title>{{ $title ? $title.' · '.config('app.name') : config('app.name') }}</title>
 
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('images/brand/favicon-32.png') }}">
@@ -58,13 +57,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="min-h-dvh font-sans antialiased text-slate-100 edition-{{ $edition->value }} {{ $bodyClass }}">
+<body class="min-h-dvh font-sans antialiased text-slate-100 {{ $bodyClass }}">
     <div class="space-backdrop" aria-hidden="true"></div>
     <div class="starfield" aria-hidden="true"></div>
 
     <div class="relative z-10 flex min-h-dvh flex-col">
         <header class="flex items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
-            <a href="{{ url('/') }}" class="flex items-center gap-2" aria-label="{{ $edition->siteName() }} home">
+            <a href="{{ url('/') }}" class="flex items-center gap-2" aria-label="{{ config('app.name') }} home">
                 <img src="{{ asset('images/brand/qwarterz-mark.png') }}" alt="" class="size-9 drop-shadow-[0_0_10px_rgba(255,255,255,.25)]">
                 <x-wordmark class="text-xl max-sm:hidden" />
             </a>
@@ -98,14 +97,12 @@
                             @if ($me->canUse('messaging'))
                                 <a href="{{ route('messages.index') }}">Messages</a>
                             @endif
-                            @if ($edition->hasPaidFeatures())
-                                <a href="{{ route('rankings') }}">Rankings</a>
-                                <a href="{{ route('contests.index') }}">Dash Contests</a>
-                                @if ($me->canUse('upload_ads'))
-                                    <a href="{{ route('ads.index') }}">My ads</a>
-                                @endif
-                                <a href="{{ route('billing') }}">Plans &amp; billing</a>
+                            <a href="{{ route('rankings') }}">Rankings</a>
+                            <a href="{{ route('contests.index') }}">Dash Contests</a>
+                            @if ($me->canUse('upload_ads'))
+                                <a href="{{ route('ads.index') }}">My ads</a>
                             @endif
+                            <a href="{{ route('billing') }}">Plans &amp; billing</a>
                             @if ($me->is_admin)
                                 <a href="{{ route('admin.dashboard') }}">Admin</a>
                             @endif
@@ -131,7 +128,7 @@
                 <img src="{{ asset('images/brand/powered-by.png') }}" alt="Powered by logo" class="h-7 w-auto rounded">
             </div>
             <p>{{ config('qwarterz.background_credit') }}</p>
-            <p>&copy; {{ date('Y') }} {{ $edition->siteName() }}</p>
+            <p>&copy; {{ date('Y') }} {{ config('app.name') }}</p>
         </footer>
     </div>
 

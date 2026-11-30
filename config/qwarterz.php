@@ -4,27 +4,6 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Edition
-    |--------------------------------------------------------------------------
-    |
-    | One codebase serves two sites:
-    |   - "qwarterz" (Qwarterz.com): subscriptions, ranking, ads, contests.
-    |   - "breeze"   (breezeqwarterz.com): everything free, no ranking, no ads.
-    |
-    | The edition is detected from the request domain. Set EDITION to force
-    | one (useful for local development).
-    |
-    */
-
-    'edition' => env('EDITION') ?: null,
-
-    'breeze_domains' => array_values(array_filter(array_map(
-        'trim',
-        explode(',', (string) env('BREEZE_DOMAINS', 'breezeqwarterz.com,www.breezeqwarterz.com'))
-    ))),
-
-    /*
-    |--------------------------------------------------------------------------
     | Space backgrounds
     |--------------------------------------------------------------------------
     |
@@ -47,7 +26,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Subscription plans (Qwarterz.com only — Breeze is all free)
+    | Subscription plans
     |--------------------------------------------------------------------------
     |
     | Each plan is its own Stripe subscription ("type" in Cashier = the key here),
@@ -78,11 +57,6 @@ return [
             'perks' => ['Upload your own ads', 'Shown to Qwarterz players after approval'],
         ],
     ],
-
-    /*
-    | Features that are free for everyone on the Breeze edition.
-    */
-    'breeze_free_features' => ['multiplayer', 'group', 'messaging'],
 
     /*
     |--------------------------------------------------------------------------

@@ -37,7 +37,7 @@ if (cfg.online) {
         window.QZ.onlineMembers = members;
         window.dispatchEvent(new CustomEvent('qz:online', { detail: members }));
     };
-    echo.join(`online.${cfg.edition}`)
+    echo.join('online')
         .here((list) => {
             members = list;
             publish();

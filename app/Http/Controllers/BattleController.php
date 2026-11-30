@@ -12,7 +12,6 @@ use App\Models\Battle;
 use App\Models\BattlePlayer;
 use App\Models\Message;
 use App\Models\User;
-use App\Support\Edition;
 use App\Support\Path;
 use App\Support\Profanity;
 use App\Support\Realtime;
@@ -215,7 +214,6 @@ class BattleController extends Controller
 
         $openRoom = $battle->mode === Battle::GROUP
             && $battle->status === Battle::WAITING
-            && $battle->edition === Edition::current()->value
             && $request->user()->canUse('group');
         abort_unless($openRoom, 404);
 
