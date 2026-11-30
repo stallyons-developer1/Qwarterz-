@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\BattleController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\HistoryController;
@@ -80,4 +81,13 @@ Route::middleware(['auth', 'feature:messaging'])->group(function () {
     Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
     Route::get('/messages/{user}', [MessageController::class, 'show'])->name('messages.show');
     Route::post('/messages/{user}', [MessageController::class, 'store'])->middleware('throttle:30,1')->name('messages.store');
+});
+
+// Admin area (php artisan admin:make email) — hidden from everyone else
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', Admin\DashboardController::class)->name('dashboard');
+    Route::get('/users', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::get('/users/{user}', [Admin\UserController::class, 'show'])->name('users.show');
+    Route::post('/users/{user}/ban', [Admin\UserController::class, 'ban'])->name('users.ban');
+    Route::post('/users/{user}/unban', [Admin\UserController::class, 'unban'])->name('users.unban');
 });

@@ -56,7 +56,24 @@ class User extends Authenticatable implements MustVerifyEmail
             'ranked_wins' => 'integer',
             'ranked_losses' => 'integer',
             'ranked_draws' => 'integer',
+            'is_admin' => 'boolean',
+            'banned_at' => 'datetime',
         ];
+    }
+
+    public function isBanned(): bool
+    {
+        return $this->banned_at !== null;
+    }
+
+    public function ban(?string $reason): void
+    {
+        $this->forceFill(['banned_at' => now(), 'ban_reason' => $reason])->save();
+    }
+
+    public function unban(): void
+    {
+        $this->forceFill(['banned_at' => null, 'ban_reason' => null])->save();
     }
 
     /**

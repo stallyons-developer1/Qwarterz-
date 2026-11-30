@@ -186,8 +186,8 @@ Items marked **(Qn)** are assumptions. Each has a matching question in `feedback
 
 ## M13 — Admin panel
 Not described in the spec, but needed to run ads, contests and moderation.
-- [ ] Admin role and a simple Blade admin area
-- [ ] Users (view, ban), subscriptions (view)
+- [x] Admin role and a simple Blade admin area
+- [x] Users (view, ban), subscriptions (view)
 - [ ] Ads approval, Dash Contest management (create, results, mark payouts paid)
 - [ ] Content: affirmation phrases, failure messages, backgrounds, music, profanity word list
 - [ ] Chat reports and moderation

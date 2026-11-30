@@ -34,7 +34,9 @@ final class Leaderboard
     /** Players who can be ranked: an active Ranked plan. */
     public static function eligible(): Builder
     {
-        return User::query()->whereHas('subscriptions', fn ($q) => $q->where('type', 'ranked')->active());
+        return User::query()
+            ->whereNull('banned_at')
+            ->whereHas('subscriptions', fn ($q) => $q->where('type', 'ranked')->active());
     }
 
     /**

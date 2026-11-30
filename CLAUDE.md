@@ -46,6 +46,7 @@ php artisan battles:tidy             # expire challenges, end battles at the cap
 - **Rankings** — `app/Rankings/Rating.php` (Elo, K=32, start 1200, applied once per ranked duel; `battle_players.rating_change`), `app/Rankings/Leaderboard.php`, `RankingController` (`/rankings`).
 - **Battles** (Multiplayer duel + Group) — `app/Battles/BattleService.php` (all rules), `BattleController`, `LobbyController`, models `Battle`/`BattlePlayer`/`Message`, events `BattleUpdated`/`ChallengeUpdated`/`MessagePosted` (`ShouldBroadcastNow`, sent via `Realtime::send`), `routes/channels.php`.
 - **Solo/accounts** — `PlayController`, `SoloGameController`, `SoloGame`; Fortify views in `resources/views/auth`; profile/history; `Support/Avatar` (GD), `Support/Countries` (intl), `Support/Profanity` (+ `config/profanity.php`).
+- **Admin** — `users.is_admin` / `banned_at` / `ban_reason`; `php artisan admin:make email [--remove]`; middleware `admin` (`EnsureAdmin`, 404 for non-admins) and `LogoutBanned` (appended to the `web` group: banned → logged out, JSON 403); Fortify `authenticateUsing` refuses banned logins. Controllers in `app/Http/Controllers/Admin/`, views `resources/views/admin/*` wrapped in `<x-admin title>` (nav shows a section once its route exists: `admin.contests.index`, `admin.ads.index`, `admin.reports.index`, `admin.content.index`); `<x-admin-pager>`; `.qz-btn.is-danger`. Banned players are hidden from leaderboards and can't be challenged.
 
 ## Gotchas learned
 
@@ -56,7 +57,7 @@ php artisan battles:tidy             # expire challenges, end battles at the cap
 - Game/site CSS lives in `@layer components` so Tailwind utilities in Blade can override it.
 - Don't read `env()` outside config files (breaks with `config:cache`).
 - Local realtime uses the real Pusher app (cluster ap2) from `.env`. Offline alternative: any Pusher-compatible server via `PUSHER_HOST/PORT/SCHEME`.
-- Local e2e players (local DB only): `e2e-a|b|c@example.com`, password `a-good-password-123`, Ranked plan granted.
+- Local e2e players (local DB only): `e2e-a|b|c@example.com`, password `a-good-password-123`, Ranked plan granted. `e2e-a` is also an admin; `spam-bot@example.com` is a banned demo player.
 
 ## Testing approach
 
@@ -86,9 +87,9 @@ Q1 Intermediate = 3×3 Quarters · Q2 a row = one Quarter row, scores once, bonu
 
 _Last updated: 2026-11-30_
 
-- **Done:** M0–M9, one local commit each (M9 = `b601d71`). 84 PHP + 15 JS tests pass. Nothing pushed. Milestone boxes ticked in `milestones.md` up to M9.
-- **Latest session (2026-11-30):** Stripe products/prices created in test mode (`plans:setup-stripe`), price IDs in `.env`, a test Checkout session works. Pusher keys (cluster ap2) in `.env`, verified. M9 National Rankings built (see Architecture → Rankings). Browser test scripts saved to `.claude/tools/`. The user compacted the conversation after this.
-- **Next (approved by the user):** M10 Dash Contests, M11 Ads, M13 Admin panel — follow "Plans for the remaining milestones" (order: M13 part 1 → M10 → M11 → M13 part 2), one commit per milestone/part, report after each. Not yet: M12 Breeze branding, M14 QA/launch.
+- **Done:** M0–M9, one local commit each (M9 = `b601d71`), plus **M13 part 1** (admin foundation, see Architecture → Admin). 91 PHP + 15 JS tests pass. Nothing pushed. Milestone boxes ticked up to M9 + first two M13 boxes.
+- **Latest session (2026-11-30, after compaction):** the user approved M10, M11, M13. Built M13 part 1 (admin:make, ban/unban, /admin dashboard + players). Screenshots in `feedback/screens-m13/a*.png` (script `.claude/tools/m13ashots.mjs`).
+- **Next (approved by the user):** M10 Dash Contests → M11 Ads → M13 part 2 — follow "Plans for the remaining milestones", one commit per milestone/part, report after each. Not yet: M12 Breeze branding, M14 QA/launch.
 - **User instruction:** only work the milestones the user has named; if they narrow scope mid-task, stop there.
 - **Open items:** `STRIPE_WEBHOOK_SECRET` empty (needs `stripe listen` locally / dashboard webhook in production) · client answers Q1–Q19 · high-res brand files · full affirmation list · real mail driver (now `log`) · hosting decision.
 - **For the user:** screenshots in `feedback/screens-m2`, `screens-m3-m5`, `screens-m6-m8`, `screens-m9`; audio preview `feedback/m4-audio/`.

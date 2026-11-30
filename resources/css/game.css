@@ -384,6 +384,13 @@
         background: linear-gradient(135deg, #ffe08a, #ffb3d9);
     }
 
+    /* Destructive actions (ban, delete, cancel a contest) */
+    .qz-btn.is-danger {
+        color: #fff;
+        background: linear-gradient(135deg, #f43f5e, #c026d3);
+        box-shadow: 0 0 22px rgba(244, 63, 94, 0.35);
+    }
+
     .qz-btn-ghost {
         display: inline-flex;
         align-items: center;

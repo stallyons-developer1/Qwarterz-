@@ -94,6 +94,9 @@
                                 <a href="{{ route('rankings') }}">Rankings</a>
                                 <a href="{{ route('billing') }}">Plans &amp; billing</a>
                             @endif
+                            @if ($me->is_admin)
+                                <a href="{{ route('admin.dashboard') }}">Admin</a>
+                            @endif
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit">Log out</button>

@@ -18,7 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'paid-edition' => \App\Http\Middleware\PaidEditionOnly::class,
             'feature' => \App\Http\Middleware\EnsureFeature::class,
+            'admin' => \App\Http\Middleware\EnsureAdmin::class,
         ]);
+
+        $middleware->web(append: [\App\Http\Middleware\LogoutBanned::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -37,7 +37,7 @@ class BattleService
         if ($host->is($opponent)) {
             throw new BattleError('You cannot challenge yourself.');
         }
-        if (! $opponent->canUse('multiplayer')) {
+        if ($opponent->isBanned() || ! $opponent->canUse('multiplayer')) {
             throw new BattleError("{$opponent->name} can't play Multiplayer right now.");
         }
 

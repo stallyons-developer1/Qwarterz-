@@ -13,6 +13,9 @@
             @if (session('status') && session('status') !== 'verification-link-sent')
                 <p class="qz-status mb-4">{{ session('status') }}</p>
             @endif
+            @if (session('error'))
+                <p class="mb-4 rounded-xl border border-rose-300/30 bg-rose-500/15 px-4 py-3 text-sm text-rose-100" role="alert">{{ session('error') }}</p>
+            @endif
 
             {{ $slot }}
         </div>
